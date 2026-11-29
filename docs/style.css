@@ -20,13 +20,10 @@ a:hover, summary:hover { color: var(--route); }
 :focus-visible { outline: 2px solid var(--route); outline-offset: 4px; }
 .skip { position: absolute; left: 1rem; top: -6rem; z-index: 2; padding: .5rem 1rem; background: white; }
 .skip:focus { top: .5rem; }
-.masthead, footer, nav, .prompt-actions { display: flex; align-items: center; }
-.masthead { min-height: 4.25rem; justify-content: space-between; border-bottom: 2px solid var(--ink); }
+.masthead, footer, .prompt-actions { display: flex; align-items: center; }
+.masthead { min-height: 4.25rem; border-bottom: 2px solid var(--ink); }
 .brand { font: bold 2rem/1 var(--serif); letter-spacing: -.08em; text-decoration: none; }
 .brand span { color: var(--route); }
-nav { gap: clamp(.9rem, 3.5vw, 2.5rem); }
-nav a { text-decoration: none; font-size: .95rem; }
-nav a:hover { text-decoration: underline; }
 .hero { display: grid; grid-template-columns: 4fr 5fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2rem, 4.5vw, 4.5rem); }
 h1 { font-family: var(--serif); font-weight: 400; max-width: 8ch; font-size: clamp(3.8rem, 7.7vw, 7.25rem); letter-spacing: -.062em; line-height: .95; }
 .lede { max-width: 30ch; margin-top: 1.5rem; font-size: clamp(1.15rem, 1.75vw, 1.45rem); line-height: 1.45; }
@@ -43,7 +40,19 @@ summary::marker { color: var(--muted); font-size: .8em; }
 .method-body ol { margin: 0 0 1.2rem; padding-left: 1.5rem; max-width: 67ch; }
 .method-body li + li { margin-top: .5rem; }
 .method-body li::marker { color: var(--muted); }
-#prompt-text { display: block; width: 100%; min-height: 4.8rem; margin-top: 1rem; padding: .8rem 1rem; border: 1px solid var(--rule); border-left: 3px solid var(--route); border-radius: 2px; background: #fffefa; color: var(--ink); font: 1.1rem/1.5 var(--sans); resize: vertical; field-sizing: content; }
+#prompt-text {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: .65rem .75rem;
+  border: 1px solid #767676;
+  border-radius: 4px;
+  background: white;
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+  resize: vertical;
+  field-sizing: content;
+}
 .prompt-actions { gap: .8rem; margin-block: .65rem 1rem; font-size: .9rem; }
 button { background: var(--ink); color: white; border: 1px solid var(--ink); border-radius: 2px; padding: .45rem .85rem; font: 600 .95rem/1.4 var(--sans); cursor: pointer; }
 button:hover { background: #49433e; }
@@ -58,8 +67,6 @@ footer { justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top:
 }
 @media (max-width: 36rem) {
   .wrap { width: calc(100% - 2rem); }
-  .masthead { min-height: 3.75rem; gap: .8rem; }
+  .masthead { min-height: 3.75rem; }
   .brand { font-size: 1.7rem; }
-  nav { gap: .75rem; }
-  nav a { font-size: .875rem; }
 }
