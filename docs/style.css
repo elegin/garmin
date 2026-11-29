@@ -31,8 +31,8 @@ nav a:hover { text-decoration: underline; }
 h1, h2 { font-family: var(--serif); font-weight: 400; }
 h1 { max-width: 8ch; font-size: clamp(3.8rem, 7.7vw, 7.25rem); letter-spacing: -.062em; line-height: .95; }
 .lede { max-width: 30ch; margin-top: 1.5rem; font-size: clamp(1.15rem, 1.75vw, 1.45rem); line-height: 1.45; }
-figure { border: 1px solid var(--rule); }
-figure img { display: block; width: 100%; height: auto; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+figcaption { margin-top: .35rem; text-align: right; font-size: .8rem; color: var(--muted); }
 .section { border-top: 1px solid var(--rule); padding-block: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: 2fr 5fr; gap: clamp(1.25rem, 5vw, 5rem); align-items: start; scroll-margin-top: 1rem; }
 h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -.04em; }
 .section > div { min-width: 0; }
@@ -51,7 +51,6 @@ h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -
 .method-body ol { margin: 0 0 1.2rem; padding-left: 1.5rem; max-width: 67ch; }
 .method-body li + li { margin-top: .5rem; }
 .method-body li::marker { color: var(--muted); }
-.compatibility { margin-top: 1rem; }
 .prompt { margin: 1.1rem 0; border-left: 3px solid var(--route); padding: .2rem 0 .2rem 1.1rem; }
 .prompt p { font: 1.2rem/1.45 var(--serif); overflow-wrap: anywhere; }
 .prompt-actions { gap: .8rem; margin-top: .7rem; font-size: .9rem; }
