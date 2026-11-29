@@ -40,9 +40,11 @@ Install for the requesting app only unless the user asks for both. If you
 cannot identify their desktop app or OS, ask which they use. Supported computers
 are Windows x64 and macOS on Apple silicon or Intel.
 
-If you can only read the web, give Claude Desktop users the matching clickable
-extension link. For Codex, have the user paste the install request into a local
-Codex chat on This computer. A website or a cloud chat alone cannot install it.
+If you can only read the web, give Claude Desktop users the matching extension
+link. For ChatGPT Desktop, choose Codex > This computer and use the package
+marked "codex" below. Regular Chat and cloud sessions cannot run this local
+plugin. OpenAI documents local plugin support in Work > Local; Garmin Activities
+has not been tested in that mode. Use the Codex path for verified installation.
 
 ## Select and verify the download
 
@@ -69,7 +71,7 @@ If file association is unavailable, point to Settings > Desktop app > Extensions
 Advanced settings > Install Extension and the downloaded file. Claude launches
 the bundled helper. Keep the MCPB intact throughout.
 
-## Codex Desktop (local session)
+## ChatGPT Desktop (Codex > This computer)
 
 Check the installed version before deciding whether to skip installation. With
 the Codex CLI, use:

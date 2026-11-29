@@ -2,6 +2,6 @@
 
 Independent, local desktop plugins for querying an individual's Garmin Connect activity history using their own Personal API key.
 
-- [Desktop install and update guide](./install.txt). Give Claude users the matching extension. Local Codex can verify, unpack and install its package. Enter the Garmin key in the private desktop window.
+- [Desktop install and update guide](./install.txt). Use the Claude extension in Claude Desktop. In ChatGPT Desktop, choose Codex → This computer and use the Codex package. Regular Chat and cloud sessions cannot run it. Garmin Activities is untested in Work → Local.
 - [Release manifest](./release.json) — package names, relative URLs, sizes and digests. Resolve paths relative to this site.
 - [Checksums](./SHA256SUMS.txt) — SHA-256 for the downloadable packages.
