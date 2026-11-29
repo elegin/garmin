@@ -1,0 +1,4 @@
+1b07c1a812b09fac24d56aca88b15335feb4cfa0eee8b7cdd9f67a105518f572  releases/0.1.0/garmin-activities-windows-x64.mcpb
+f9d0cdb666da73f35ae768871916133b78b38204dd150cf6741712b0ad9eb031  releases/0.1.0/garmin-activities-macos-universal.mcpb
+8673cea7f7060f18aebb53f28f77248160416ad4d919be78de431398b64df37b  releases/0.1.0/garmin-activities-codex-windows-x64.zip
+9e015ec12f5c1dc52e31fe7423eebe6a095787c39011360f228c85907086518d  releases/0.1.0/garmin-activities-codex-macos-universal.zip
