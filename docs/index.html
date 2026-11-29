@@ -16,8 +16,7 @@
   <header class="wrap masthead">
     <a class="brand" href="./" aria-label="Elegin home">elegin<span>.</span></a>
     <nav aria-label="Main navigation">
-      <a href="#chat-install">Install</a>
-      <a href="#downloads">Downloads</a>
+      <a href="#install">Install</a>
       <a href="#setup">Connect Garmin</a>
     </nav>
   </header>
@@ -33,41 +32,51 @@
       </figure>
     </section>
 
-    <section class="section" id="chat-install" aria-labelledby="install-title">
-      <h2 id="install-title">Install with chat</h2>
+    <section class="section" id="install" aria-labelledby="install-title">
       <div>
-        <p>Paste this request into Claude Desktop. In ChatGPT Desktop, first choose <strong>Codex → This computer</strong>.</p>
-        <div class="prompt">
-          <p id="prompt-text">Install Garmin Activities from <a id="guide-url" href="install.txt">the install guide</a> and help me connect my account.</p>
-          <div class="prompt-actions">
-            <button id="copy" type="button" hidden>Copy prompt</button>
-            <span role="status" id="copy-status"></span>
-          </div>
-        </div>
-        <p class="note">Regular Chat and cloud sessions can’t run this plugin. ChatGPT Work supports local plugins, but Garmin Activities is untested in <strong>Work → Local</strong>. <a href="https://developers.openai.com/plugins/build/plugins">OpenAI’s plugin guide</a></p>
+        <h2 id="install-title">Choose how to install</h2>
+        <p class="section-intro">Pick one method, then connect your Garmin account.</p>
       </div>
-    </section>
-
-    <section class="section" id="downloads" aria-labelledby="downloads-title">
-      <div><h2 id="downloads-title">Downloads</h2><p class="version">Version 0.1.1</p></div>
       <div>
-        <table>
-          <thead><tr><th scope="col">Desktop app</th><th scope="col">Windows x64</th><th scope="col">Mac</th></tr></thead>
-          <tbody>
-            <tr>
-              <th scope="row">Claude Desktop</th>
-              <td><a download href="releases/0.1.1/garmin-activities-windows-x64.mcpb" aria-label="Download Claude Desktop extension for Windows x64">Extension</a></td>
-              <td><a download href="releases/0.1.1/garmin-activities-macos-universal.mcpb" aria-label="Download Claude Desktop extension for Mac">Extension</a></td>
-            </tr>
-            <tr>
-              <th scope="row">ChatGPT Desktop <small>Codex</small></th>
-              <td><a download href="releases/0.1.1/garmin-activities-codex-windows-x64.zip" aria-label="Download ChatGPT Desktop Codex package for Windows x64">Plugin ZIP</a></td>
-              <td><a download href="releases/0.1.1/garmin-activities-codex-macos-universal.zip" aria-label="Download ChatGPT Desktop Codex package for Mac">Plugin ZIP</a></td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="note">Open the extension in Claude and click <strong>Install</strong>. In Codex, the <a href="#chat-install">install prompt</a> handles unpacking with your approval.</p>
-        <p class="note">Unsigned builds for Windows x64 and Intel or Apple silicon Macs. Tested on Windows with simulated Garmin data. <a href="SHA256SUMS.txt">Checksums</a> · <a href="release.json">Release files</a></p>
+        <details name="install-method" class="method">
+          <summary><span class="method-name">Install with chat</span><span class="method-hint">Send a request and your desktop chat will guide you.</span></summary>
+          <div class="method-body" id="chat-install">
+            <ol>
+              <li>Open <strong>Claude Desktop</strong>, or open <strong>ChatGPT Desktop</strong> and choose <strong>Codex → This computer</strong>.</li>
+              <li>Copy this request, paste it into your chat, and send it.
+                <div class="prompt">
+                  <p id="prompt-text">Install Garmin Activities from <a id="guide-url" href="install.txt">https://garmin.elegin.com/install.txt</a> and help me connect my account.</p>
+                  <div class="prompt-actions">
+                    <button id="copy" type="button" hidden>Copy request</button>
+                    <span role="status" id="copy-status"></span>
+                  </div>
+                </div>
+              </li>
+              <li>Approve the installation when prompted. If Claude gives you a download link, open the extension in Claude Desktop and click <strong>Install</strong>.</li>
+            </ol>
+            <p>Once installed, <a href="#setup">connect Garmin</a>.</p>
+          </div>
+        </details>
+        <details name="install-method" class="method">
+          <summary><span class="method-name">Install manually</span><span class="method-hint">Download the file for your app and install it yourself.</span></summary>
+          <div class="method-body" id="downloads">
+            <h3>Claude Desktop</h3>
+            <ol>
+              <li>Download the Claude extension for <a download href="releases/0.1.1/garmin-activities-windows-x64.mcpb" aria-label="Windows x64 extension for Claude Desktop">Windows x64</a> or <a download href="releases/0.1.1/garmin-activities-macos-universal.mcpb" aria-label="Mac extension for Claude Desktop">Mac</a>.</li>
+              <li>Open the downloaded file in Claude Desktop and click <strong>Install</strong>. If it doesn’t open, go to <strong>Settings → Desktop app → Extensions → Advanced settings → Install Extension</strong> and select the file.</li>
+            </ol>
+            <h3>ChatGPT Desktop</h3>
+            <ol>
+              <li>Download the Codex ZIP for <a download href="releases/0.1.1/garmin-activities-codex-windows-x64.zip" aria-label="Windows x64 Codex ZIP for ChatGPT Desktop">Windows x64</a> or <a download href="releases/0.1.1/garmin-activities-codex-macos-universal.zip" aria-label="Mac Codex ZIP for ChatGPT Desktop">Mac</a>.</li>
+              <li>Unzip it into a folder you’ll keep. On Windows, right-click the ZIP and choose <strong>Extract All</strong>. On Mac, double-click it.</li>
+              <li>In ChatGPT Desktop, choose <strong>Codex → This computer</strong>. Open the extracted folder as a project, then restart the app.</li>
+              <li>In that project, open <strong>Plugins → Garmin desktop plugins → Garmin Activities</strong> and click <strong>Install</strong>.</li>
+            </ol>
+            <p>Once installed, <a href="#setup">connect Garmin</a> in a new chat.</p>
+            <p class="note">Version 0.1.1. Unsigned builds for Windows x64 and Intel or Apple silicon Macs. Tested on Windows with simulated Garmin data. <a href="SHA256SUMS.txt">Checksums</a> · <a href="release.json">Release files</a></p>
+          </div>
+        </details>
+        <p class="note compatibility">In ChatGPT Desktop, use <strong>Codex → This computer</strong>. Regular Chat and cloud sessions can’t run this plugin. <strong>Work → Local</strong> is untested. <a href="https://developers.openai.com/plugins/build/plugins">OpenAI’s plugin guide</a></p>
       </div>
     </section>
 

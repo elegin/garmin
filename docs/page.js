@@ -2,7 +2,9 @@
 const promptText = document.querySelector("#prompt-text");
 const copyButton = document.querySelector("#copy");
 const guideLink = document.querySelector("#guide-url");
-guideLink.textContent = guideLink.href;
+if (location.protocol === "https:" || location.protocol === "http:") {
+  guideLink.textContent = guideLink.href;
+}
 copyButton.hidden = false;
 copyButton.addEventListener("click", async () => {
   const status = document.querySelector("#copy-status");
