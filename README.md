@@ -7,21 +7,16 @@ Ask Claude Desktop or local Codex about past activities in your own Garmin Conne
 | Desktop app | Windows x64 | macOS, Apple Silicon or Intel |
 | --- | --- | --- |
 | Claude Desktop | [Windows extension](docs/releases/0.1.0/garmin-activities-windows-x64.mcpb) | [Mac extension](docs/releases/0.1.0/garmin-activities-macos-universal.mcpb) |
-| Codex Desktop | [Windows local marketplace](docs/releases/0.1.0/garmin-activities-codex-windows-x64.zip) | [Mac local marketplace](docs/releases/0.1.0/garmin-activities-codex-macos-universal.zip) |
+| Codex Desktop | [Install with a local chat](docs/install.txt) | [Install with a local chat](docs/install.txt) |
 
 **Claude Desktop.** Open the matching `.mcpb` in Claude Desktop and confirm installation. The manual install option is under Settings → Desktop app → Extensions → Advanced settings → Install Extension. These are locally distributed development builds. A managed workspace may require its administrator to allow the extension. [Claude installation guide](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
 
-**Codex Desktop.** Extract the matching ZIP to a permanent folder. Open the extracted folder containing `.agents` and `plugins` as a local project, restart the desktop app, then open the Plugins Directory, select **Garmin desktop plugins**, and install **Garmin Activities**. Alternatively, from that folder, the Codex CLI can install it with the commands below. Start a new local chat after installation. [OpenAI local marketplace guide](https://developers.openai.com/plugins/build/plugins)
-
-```sh
-codex plugin marketplace add .
-codex plugin add garmin-activities@garmin-local
-```
+**Codex Desktop.** Choose **This computer**, give the chat the published site's URL, and ask it to install Garmin Activities and connect Garmin. With local file and command access, Codex downloads the release, checks its digest, unpacks it, registers the plugin, and verifies installation. Approve local actions when prompted. If the Codex command is unavailable, the chat can still prepare the files. Open the prepared folder as a local project, restart the app, and select **Plugins → Garmin desktop plugins → Garmin Activities → Install**. Start a fresh local chat if the new tools are missing from the install conversation. [OpenAI local marketplace guide](https://developers.openai.com/plugins/build/plugins)
 
 ## Connect and ask
 
 1. Create a Personal API key in [Garmin Connect](https://connect.garmin.com/app/settings/personalApiToken). Garmin shows the key once.
-2. In either app, ask **“Connect Garmin.”** Paste the key into the separate masked desktop window and select **Save and connect**. Wait for **Garmin connected**. An existing key is replaced only after Garmin accepts the new one.
+2. On the first connection, ask **“Connect Garmin.”** Paste the key into the separate masked desktop window and select **Save and connect**. Wait for **Garmin connected**. A second plugin on the same computer and OS account can use that saved key immediately.
 3. Ask **“How far did I run last week?”** for totals or **“List my bike rides in October 2026”** for individual activities. The plugin uses inclusive activity dates, pages through the results, and reports recorded distance and duration. The summary identifies activities missing either measurement.
 
 ## Credentials and data
@@ -51,6 +46,6 @@ python packaging/stage_site.py
 python packaging/smoke.py
 ```
 
-For a new version, update the version in `desktop/main.go` and `packaging/build.py`, and change the release links and version in `docs/index.html` and this README. The build writes packages directly to the versioned release folder. The staging script regenerates `docs/release.json`, `docs/SHA256SUMS.txt` and `docs/install.txt`. To change the generated chat instructions, edit `packaging/stage_site.py`. Commit the updated website and release together.
+For a new version, update the version in `desktop/main.go` and `packaging/build.py`, and change the release links and version in `docs/index.html` and this README. The build writes packages directly to the versioned release folder. The staging script regenerates `docs/release.json`, `docs/SHA256SUMS.txt` and `docs/install.txt`. Edit the chat instructions in `packaging/stage_site.py` and the extraction recipes in `packaging/codex-install.txt`. Commit the updated website and release together.
 
 Tests use simulated Garmin responses. Set `GARMIN_TEST_NATIVE_VAULT=1` to include a synthetic save/read/delete check in a separate OS credential entry. The smoke check exercises both package formats for the current OS over stdio and checks all four archives. The Windows build has no Authenticode signature. The macOS build is cross-compiled and has no Developer ID notarization. [Garmin Personal API docs](https://developer.garmin.com/gc-developer-program/personal/swagger-docs/)

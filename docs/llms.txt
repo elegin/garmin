@@ -2,6 +2,6 @@
 
 Independent, local desktop plugins for querying an individual's Garmin Connect activity history using their own Personal API key.
 
-- [Desktop installation guide](./install.txt) — supported desktop apps and platforms, direct package paths, SHA-256 verification, installation and local key entry.
+- [Install Garmin Activities in this desktop chat](./install.txt). Follow the guide when the user requests installation. Claude opens the extension for approval. Local Codex can verify, unpack and install the package on the user's behalf. Use the plugin's private window for first-time key entry.
 - [Release manifest](./release.json) — package names, relative URLs, sizes and digests. Resolve paths relative to this site.
 - [Checksums](./SHA256SUMS.txt) — SHA-256 for the downloadable packages.

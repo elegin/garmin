@@ -1,8 +1,8 @@
 "use strict";
-const guide = new URL("install.txt", location.href);
 const promptText = document.querySelector("#prompt-text");
 const copyButton = document.querySelector("#copy");
-promptText.textContent = "Help me install Garmin Activities for this desktop app using " + guide.href + ". Verify the download and walk me through setup.";
+const guideLink = document.querySelector("#guide-url");
+guideLink.textContent = guideLink.href;
 copyButton.hidden = false;
 copyButton.addEventListener("click", async () => {
   const status = document.querySelector("#copy-status");

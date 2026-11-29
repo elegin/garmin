@@ -25,19 +25,24 @@ def main():
         raise ValueError("All plugin archives must match the build version")
     version = versions.pop()
     index = (SITE / "index.html").read_text(encoding="utf-8")
-    for item in packages:
-        if f'href="{item["path"]}"' not in index or f"Version {version}" not in index:
-            raise ValueError("Update the download page to match the current release")
+    page_links = ["install.txt", "release.json"] + [p["path"] for p in packages if p["app"] == "claude"]
+    if f"Version {version}" not in index or any(f'href="{link}"' not in index for link in page_links):
+        raise ValueError("Update the download page to match the current release")
     (SITE / "release.json").write_text(json.dumps({"name":"Garmin Activities", "version":version,
         "packages":packages}, indent=2)+"\n", encoding="utf-8")
     sums = "".join(f'{item["sha256"]}  {item["path"]}\n' for item in packages)
     (SITE / "SHA256SUMS.txt").write_text(sums, encoding="utf-8")
     instructions = f"""# Garmin Activities desktop installation · {version}
 
-This guide is for a person or a desktop chat helping its user install Garmin Activities.
-Use the steps for the current desktop app and operating system. A browser-only chat
-can provide the matching link and instructions. Opening this guide by itself
-does not install software. Installation needs local desktop access and the user's approval.
+When the user asks you to install Garmin Activities, perform the steps your desktop
+session supports. Use the client's normal approval prompts for local actions.
+Install for the requesting app only unless the user asks for both. If you
+cannot identify their desktop app or OS, ask which they use. Supported computers
+are Windows x64 and macOS on Apple silicon or Intel.
+
+If you can only read the web, give Claude Desktop users the matching clickable
+extension link. For Codex, have the user paste the install request into a local
+Codex chat on This computer. A website or a cloud chat alone cannot install it.
 
 ## Select and verify the download
 
@@ -51,45 +56,68 @@ The checksums below identify the published bytes.
     for item in packages:
         instructions += f'- {item["app"]} / {item["platform"]}: ./{item["path"]}\n  SHA-256: {item["sha256"]}\n'
     instructions += """
-Save the file locally. Compute its SHA-256 with Get-FileHash -Algorithm SHA256
-on Windows or shasum -a 256 on macOS. Stop if its digest differs.
-These are unsigned development builds. macOS execution and a live real-account
-query have not yet been verified. Respect OS and workspace installation policies.
+These are unsigned development builds. Keep the app and OS approval prompts.
+If installation is blocked by the OS or workspace policy, report the blocker.
 
 ## Claude Desktop
 
-Download the MCPB for this computer. Open it in Claude Desktop; the user
-reviews the extension and confirms installation. Alternatively use Settings >
-Desktop app > Extensions > Advanced settings > Install Extension and select
-the downloaded file. Start a new chat in a desktop mode that supports local tools.
+With local tools, download the correct MCPB to Downloads, verify its SHA-256
+against the entry above, and open the intact file in Claude Desktop for the user
+to review and click Install. Stop on a checksum mismatch. With only web access,
+give the user the direct MCPB link and ask them to open it in Claude Desktop.
+If file association is unavailable, point to Settings > Desktop app > Extensions >
+Advanced settings > Install Extension and the downloaded file. Claude launches
+the bundled helper. Keep the MCPB intact throughout.
 
 ## Codex Desktop (local session)
 
-Download the Codex ZIP for this computer. Extract it to a dedicated, permanent
-folder for this release under the current user's files. Preserve the hidden
-.agents directory and executable permission on macOS. Windows Expand-Archive
-and macOS ditto -x -k support their respective archives. Keep existing
-unrelated files and installations intact.
-
-From the extracted directory containing .agents and plugins, run:
-
-    codex plugin marketplace add .
-    codex plugin add garmin-activities@garmin-local
-
-If this release is already installed, skip reinstalling it. To verify, use:
+Check for garmin_status first. If it is already available, go to Connect Garmin.
+If the Codex CLI is available, check the install state:
 
     codex plugin list --marketplace garmin-local --json
 
-With the graphical installer, open the extracted folder as a Codex local
-project, restart the desktop app, open Plugins, select Garmin desktop plugins,
-and install Garmin Activities. Start a new local chat after installation.
+If there is no such marketplace yet, proceed with the new install below. If
+this release is installed and enabled, go to Connect Garmin in a new local
+chat. If an earlier attempt already registered the verified release folder,
+resume at 'codex plugin add'. Preserve unrelated marketplaces.
+
+For a new install, download the matching Codex archive to a local file. Carry out
+the following recipe yourself in a local shell with the user's approval. Supply
+the actual downloaded file path as the variable named in the recipe. Use the
+matching published digest below. Give the user the resulting folder link if a
+graphical step is needed. They do not need to open the ZIP or type commands.
+"""
+    digests = {p["platform"]: p["sha256"] for p in packages if p["app"] == "codex"}
+    recipes = (SITE.parent / "packaging" / "codex-install.txt").read_text(encoding="utf-8")
+    instructions += recipes.replace("@WINDOWS_DIGEST@", digests["windows-x64"]).replace(
+        "@MACOS_DIGEST@", digests["macos-universal"])
+    instructions += """
+
+Register the resulting permanent folder using the local Codex CLI. Pass its
+actual absolute path as a single argument. Run each command only after the
+previous one succeeds:
+
+    codex plugin marketplace add "<prepared folder>"
+    codex plugin add garmin-activities@garmin-local
+    codex plugin list --marketplace garmin-local --json
+
+Confirm installed=true, enabled=true, and the expected plugin version. If
+Codex reports the marketplace name already belongs to another source, keep that
+source intact and explain the conflict. If the CLI is unavailable, the files
+are ready: help the user open the prepared folder as a local project, restart
+Codex, then choose Plugins > Garmin desktop plugins > Garmin Activities > Install.
+If the current chat cannot see the new tools, start a new local chat.
 
 ## Connect Garmin
 
-1. The user creates their own key at https://connect.garmin.com/app/settings/personalApiToken.
-2. Ask "Connect Garmin." The plugin opens a separate, masked desktop window.
-3. The user pastes the key there and selects Save and connect. Keep the key out of
-   chat, shell commands, web forms and tool arguments.
+1. Use garmin_status. When key_saved is true, setup is complete on this OS account,
+   including when the user installed the other desktop plugin first.
+2. For a first connection, show the official Garmin key page:
+   https://connect.garmin.com/app/settings/personalApiToken. The user signs in,
+   creates a key and copies it. Handle the credential only in the private window.
+3. Call connect_garmin to open the masked window. The user pastes the key there
+   and clicks Save and connect. If a fresh chat is needed, ask them to say
+   "Connect Garmin" there. Keep the key out of chat, shell and tool arguments.
 4. After the window confirms the save, try "How far did I run last week?"
 
 The plugins share the key in Windows Credential Manager or macOS Keychain for

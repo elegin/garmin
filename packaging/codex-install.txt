@@ -1,0 +1,43 @@
+
+Windows (PowerShell): set $garminArchive to the absolute path of the download.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$expected = '@WINDOWS_DIGEST@'
+$hash = [Security.Cryptography.SHA256]::Create()
+$stream = [IO.File]::OpenRead($garminArchive)
+try {
+    $actual = [BitConverter]::ToString($hash.ComputeHash($stream)).Replace('-', '')
+} finally {
+    $stream.Dispose()
+    $hash.Dispose()
+}
+if ($actual -ne $expected) {
+    throw 'Garmin download checksum mismatch. Download the package again.'
+}
+$parent = Join-Path $env:LOCALAPPDATA 'Elegin\Garmin Activities\Codex'
+$folder = Join-Path $parent ([guid]::NewGuid().ToString('N'))
+[void][IO.Directory]::CreateDirectory($folder)
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[IO.Compression.ZipFile]::ExtractToDirectory($garminArchive, $folder)
+Write-Output $folder
+```
+
+macOS (shell): set garmin_archive to the absolute path of the download.
+
+```sh
+(
+    set -eu
+    expected='@MACOS_DIGEST@'
+    actual=$(/usr/bin/shasum -a 256 < "$garmin_archive")
+    if [ "${actual%% *}" != "$expected" ]; then
+        echo 'Garmin download checksum mismatch. Download the package again.' >&2
+        exit 1
+    fi
+    parent="$HOME/Library/Application Support/Elegin/Garmin Activities/Codex"
+    /bin/mkdir -p "$parent"
+    folder=$(/usr/bin/mktemp -d "$parent/marketplace.XXXXXXXX")
+    /usr/bin/ditto -x -k "$garmin_archive" "$folder"
+    printf '%s\n' "$folder"
+)
+```
