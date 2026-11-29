@@ -28,20 +28,18 @@ nav { gap: clamp(.9rem, 3.5vw, 2.5rem); }
 nav a { text-decoration: none; font-size: .95rem; }
 nav a:hover { text-decoration: underline; }
 .hero { display: grid; grid-template-columns: 4fr 5fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(2rem, 4.5vw, 4.5rem); }
-h1, h2 { font-family: var(--serif); font-weight: 400; }
-h1 { max-width: 8ch; font-size: clamp(3.8rem, 7.7vw, 7.25rem); letter-spacing: -.062em; line-height: .95; }
+h1 { font-family: var(--serif); font-weight: 400; max-width: 8ch; font-size: clamp(3.8rem, 7.7vw, 7.25rem); letter-spacing: -.062em; line-height: .95; }
 .lede { max-width: 30ch; margin-top: 1.5rem; font-size: clamp(1.15rem, 1.75vw, 1.45rem); line-height: 1.45; }
 figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
-.section { border-top: 1px solid var(--rule); padding-block: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: 2fr 5fr; gap: clamp(1.25rem, 5vw, 5rem); align-items: start; scroll-margin-top: 1rem; }
-h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.08; letter-spacing: -.04em; }
-.section > div { min-width: 0; }
-.section p { max-width: 67ch; }
-.section p + p { margin-top: .85rem; }
-.manual-install { margin-top: 1.5rem; padding-top: .65rem; border-top: 1px solid var(--rule); }
+#chat-install { min-width: 0; }
+#install { scroll-margin-top: 1rem; }
+#paste-instructions { color: var(--muted); }
+.help { border-top: 1px solid var(--rule); padding-block: 1.2rem; }
+.help p { max-width: 67ch; }
 summary { cursor: pointer; width: fit-content; padding-block: .35rem; text-decoration: underline; text-underline-offset: .18em; }
 summary::marker { color: var(--muted); font-size: .8em; }
 .method-body { padding: .25rem .25rem 1.4rem; scroll-margin-top: 1rem; }
-.method-body h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.method-body h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
 .method-body ol { margin: 0 0 1.2rem; padding-left: 1.5rem; max-width: 67ch; }
 .method-body li + li { margin-top: .5rem; }
 .method-body li::marker { color: var(--muted); }
@@ -52,11 +50,11 @@ button:hover { background: #49433e; }
 .note, footer { color: var(--muted); font-size: .9rem; }
 details p { margin-top: .75rem; }
 footer { justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-block: 1.2rem 1.8rem; }
-@media (max-width: 48rem) {
+@media (max-width: 48rem), (pointer: coarse) and (max-height: 30rem) {
   .wrap { width: calc(100% - 2.5rem); }
-  .hero { grid-template-columns: 1fr 1.1fr; gap: 1.5rem; }
-  h1 { font-size: clamp(3rem, 8vw, 4rem); }
-  .section { grid-template-columns: 1fr 2.2fr; gap: 1.5rem; }
+  .hero { grid-template-columns: 1fr; gap: 1.3rem; padding-block: 1.75rem; }
+  h1 { max-width: none; font-size: clamp(2.7rem, 10vw, 3.8rem); }
+  .lede { margin-top: .8rem; }
 }
 @media (max-width: 36rem) {
   .wrap { width: calc(100% - 2rem); }
@@ -64,9 +62,4 @@ footer { justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top:
   .brand { font-size: 1.7rem; }
   nav { gap: .75rem; }
   nav a { font-size: .875rem; }
-  .hero, .section { grid-template-columns: 1fr; }
-  h1 { max-width: none; font-size: clamp(2.7rem, 10vw, 3.8rem); }
-  .lede { margin-top: .8rem; }
-  .hero { gap: 1.3rem; }
-  .section { gap: 1.2rem; }
 }
