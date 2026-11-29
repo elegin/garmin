@@ -7,10 +7,6 @@ if (location.protocol === "https:" || location.protocol === "http:") {
   promptText.value = promptText.value.replace("https://garmin.elegin.com/install.txt", guideLink.href);
 }
 copyButton.hidden = false;
-promptText.addEventListener("input", () => {
-  copyStatus.textContent = "";
-  copyButton.disabled = !promptText.value.trim();
-});
 copyButton.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(promptText.value);

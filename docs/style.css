@@ -56,7 +56,6 @@ summary::marker { color: var(--muted); font-size: .8em; }
 .prompt-actions { gap: .8rem; margin-block: .65rem 1rem; font-size: .9rem; }
 button { background: var(--ink); color: white; border: 1px solid var(--ink); border-radius: 2px; padding: .45rem .85rem; font: 600 .95rem/1.4 var(--sans); cursor: pointer; }
 button:hover { background: #49433e; }
-button:disabled { opacity: .55; cursor: default; }
 .note, footer { color: var(--muted); font-size: .9rem; }
 details p { margin-top: .75rem; }
 footer { justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid var(--ink); padding-block: 1.2rem 1.8rem; }
