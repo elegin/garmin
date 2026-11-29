@@ -17,7 +17,6 @@
     <a class="brand" href="./" aria-label="Elegin home">elegin<span>.</span></a>
     <nav aria-label="Main navigation">
       <a href="#install">Install</a>
-      <a href="#setup">Connect Garmin</a>
     </nav>
   </header>
 
@@ -33,10 +32,7 @@
     </section>
 
     <section class="section" id="install" aria-labelledby="install-title">
-      <div>
-        <h2 id="install-title">Choose how to install</h2>
-        <p class="section-intro">Pick one method, then connect your Garmin account.</p>
-      </div>
+      <h2 id="install-title">Choose how to install</h2>
       <div>
         <details name="install-method" class="method">
           <summary><span class="method-name">Install with chat</span><span class="method-hint">Send a request and your desktop chat will guide you.</span></summary>
@@ -54,7 +50,6 @@
               </li>
               <li>Approve the installation when prompted. If Claude gives you a download link, open the extension in Claude Desktop and click <strong>Install</strong>.</li>
             </ol>
-            <p>Once installed, <a href="#setup">connect Garmin</a>.</p>
           </div>
         </details>
         <details name="install-method" class="method">
@@ -72,7 +67,7 @@
               <li>In ChatGPT Desktop, choose <strong>Codex → This computer</strong>. Open the extracted folder as a project, then restart the app.</li>
               <li>In that project, open <strong>Plugins → Garmin desktop plugins → Garmin Activities</strong> and click <strong>Install</strong>.</li>
             </ol>
-            <p>Once installed, <a href="#setup">connect Garmin</a> in a new chat.</p>
+            <p>After installing, start a new chat and say <strong>“Connect Garmin.”</strong> Your chat will guide you through setup.</p>
             <p class="note">Version 0.1.1. Unsigned builds for Windows x64 and Intel or Apple silicon Macs. Tested on Windows with simulated Garmin data. <a href="SHA256SUMS.txt">Checksums</a> · <a href="release.json">Release files</a></p>
           </div>
         </details>
@@ -80,18 +75,23 @@
       </div>
     </section>
 
-    <section class="section" id="setup" aria-labelledby="setup-title">
-      <h2 id="setup-title">Connect Garmin</h2>
+    <section class="section" id="setup" tabindex="-1" aria-labelledby="setup-title">
+      <h2 id="setup-title">Garmin API key help</h2>
       <div>
-        <p>Create a <a href="https://connect.garmin.com/app/settings/personalApiToken">Garmin Personal API key</a>. Say <strong>“Connect Garmin.”</strong> Paste your key in the private window and choose <strong>Save and connect</strong>.</p>
-        <p>Try “How far did I run last week?” or “List my rides last month.”</p>
+        <p>When your chat asks for a key, sign in to <a href="https://connect.garmin.com/app/settings/personalApiToken">Garmin Connect</a>, create a Personal API key, and copy it.</p>
+        <p>Paste the key only in the plugin’s private window and choose <strong>Save and connect</strong>. To open that window, say <strong>“Connect Garmin”</strong> in your desktop chat.</p>
+        <p>Once connected, try “How far did I run last week?”</p>
         <details><summary>Privacy and disconnecting</summary>
           <p>Your computer stores the key in Windows Credential Manager or Mac Keychain. Both plugins use it to contact Garmin. Your chat receives the activity results you request.</p>
           <p>Say <strong>“Disconnect Garmin”</strong> and confirm to remove the saved key for both apps. You can also revoke it in Garmin Connect.</p>
         </details>
+        <p class="help-back"><a href="#install">Back to installation options</a></p>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>Elegin · Independent Garmin plugin</span><a href="install.txt">Installation guide</a></footer>
+  <footer class="wrap">
+    <span>Elegin · Independent Garmin plugin</span>
+    <div class="footer-links"><a href="#setup">Garmin API key help</a><a href="install.txt">Installation guide</a></div>
+  </footer>
 </body>
 </html>
