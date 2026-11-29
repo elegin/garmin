@@ -1,38 +1,38 @@
 {
   "name": "Garmin Activities",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "app": "claude",
       "platform": "windows-x64",
-      "version": "0.1.0",
-      "path": "releases/0.1.0/garmin-activities-windows-x64.mcpb",
-      "sha256": "1b07c1a812b09fac24d56aca88b15335feb4cfa0eee8b7cdd9f67a105518f572",
-      "size": 3713576
+      "version": "0.1.1",
+      "path": "releases/0.1.1/garmin-activities-windows-x64.mcpb",
+      "sha256": "aec1109068d28a33e7f135ab42b4aa017078bd56d0aaef63844fd213c2931385",
+      "size": 3726352
     },
     {
       "app": "claude",
       "platform": "macos-universal",
-      "version": "0.1.0",
-      "path": "releases/0.1.0/garmin-activities-macos-universal.mcpb",
-      "sha256": "f9d0cdb666da73f35ae768871916133b78b38204dd150cf6741712b0ad9eb031",
-      "size": 7021801
+      "version": "0.1.1",
+      "path": "releases/0.1.1/garmin-activities-macos-universal.mcpb",
+      "sha256": "cb4ac7a680d83db14c5c3c1cd7cbdb8680dafeda7fab5f0610f468d262d14bd5",
+      "size": 7038318
     },
     {
       "app": "codex",
       "platform": "windows-x64",
-      "version": "0.1.0",
-      "path": "releases/0.1.0/garmin-activities-codex-windows-x64.zip",
-      "sha256": "8673cea7f7060f18aebb53f28f77248160416ad4d919be78de431398b64df37b",
-      "size": 3715109
+      "version": "0.1.1",
+      "path": "releases/0.1.1/garmin-activities-codex-windows-x64.zip",
+      "sha256": "a96c1016fd22b76f73d6b60e2a603454879ee80fc75d6a2c3741ba0b825bd0aa",
+      "size": 3727970
     },
     {
       "app": "codex",
       "platform": "macos-universal",
-      "version": "0.1.0",
-      "path": "releases/0.1.0/garmin-activities-codex-macos-universal.zip",
-      "sha256": "9e015ec12f5c1dc52e31fe7423eebe6a095787c39011360f228c85907086518d",
-      "size": 7023336
+      "version": "0.1.1",
+      "path": "releases/0.1.1/garmin-activities-codex-macos-universal.zip",
+      "sha256": "87dfa651f50de160362de86da21bb2b9f85071a4741ddd8985ee70322076b548",
+      "size": 7039937
     }
   ]
 }

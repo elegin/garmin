@@ -1,4 +1,4 @@
-# Garmin Activities desktop installation · 0.1.0
+# Garmin Activities desktop installation · 0.1.1
 
 When the user asks you to install Garmin Activities, perform the steps your desktop
 session supports. Use the client's normal approval prompts for local actions.
@@ -18,14 +18,14 @@ Resolve all relative links against the URL from which you fetched this guide.
 Use the same HTTPS origin as this guide when fetching the packages.
 The checksums below identify the published bytes.
 
-- claude / windows-x64: ./releases/0.1.0/garmin-activities-windows-x64.mcpb
-  SHA-256: 1b07c1a812b09fac24d56aca88b15335feb4cfa0eee8b7cdd9f67a105518f572
-- claude / macos-universal: ./releases/0.1.0/garmin-activities-macos-universal.mcpb
-  SHA-256: f9d0cdb666da73f35ae768871916133b78b38204dd150cf6741712b0ad9eb031
-- codex / windows-x64: ./releases/0.1.0/garmin-activities-codex-windows-x64.zip
-  SHA-256: 8673cea7f7060f18aebb53f28f77248160416ad4d919be78de431398b64df37b
-- codex / macos-universal: ./releases/0.1.0/garmin-activities-codex-macos-universal.zip
-  SHA-256: 9e015ec12f5c1dc52e31fe7423eebe6a095787c39011360f228c85907086518d
+- claude / windows-x64: ./releases/0.1.1/garmin-activities-windows-x64.mcpb
+  SHA-256: aec1109068d28a33e7f135ab42b4aa017078bd56d0aaef63844fd213c2931385
+- claude / macos-universal: ./releases/0.1.1/garmin-activities-macos-universal.mcpb
+  SHA-256: cb4ac7a680d83db14c5c3c1cd7cbdb8680dafeda7fab5f0610f468d262d14bd5
+- codex / windows-x64: ./releases/0.1.1/garmin-activities-codex-windows-x64.zip
+  SHA-256: a96c1016fd22b76f73d6b60e2a603454879ee80fc75d6a2c3741ba0b825bd0aa
+- codex / macos-universal: ./releases/0.1.1/garmin-activities-codex-macos-universal.zip
+  SHA-256: 87dfa651f50de160362de86da21bb2b9f85071a4741ddd8985ee70322076b548
 
 These are unsigned development builds. Keep the app and OS approval prompts.
 If installation is blocked by the OS or workspace policy, report the blocker.
@@ -42,14 +42,15 @@ the bundled helper. Keep the MCPB intact throughout.
 
 ## Codex Desktop (local session)
 
-Check for garmin_status first. If it is already available, go to Connect Garmin.
-If the Codex CLI is available, check the install state:
+Check the installed version before deciding whether to skip installation. With
+the Codex CLI, use:
 
     codex plugin list --marketplace garmin-local --json
 
 If there is no such marketplace yet, proceed with the new install below. If
-this release is installed and enabled, go to Connect Garmin in a new local
-chat. If an earlier attempt already registered the verified release folder,
+this exact release is installed and enabled, go to Connect Garmin in a new
+local chat. For an older version, prepare the new folder before updating.
+If an earlier attempt already registered the verified release folder,
 resume at 'codex plugin add'. Preserve unrelated marketplaces.
 
 For a new install, download the matching Codex archive to a local file. Carry out
@@ -62,7 +63,7 @@ Windows (PowerShell): set $garminArchive to the absolute path of the download.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$expected = '8673cea7f7060f18aebb53f28f77248160416ad4d919be78de431398b64df37b'
+$expected = 'a96c1016fd22b76f73d6b60e2a603454879ee80fc75d6a2c3741ba0b825bd0aa'
 $hash = [Security.Cryptography.SHA256]::Create()
 $stream = [IO.File]::OpenRead($garminArchive)
 try {
@@ -87,7 +88,7 @@ macOS (shell): set garmin_archive to the absolute path of the download.
 ```sh
 (
     set -eu
-    expected='9e015ec12f5c1dc52e31fe7423eebe6a095787c39011360f228c85907086518d'
+    expected='87dfa651f50de160362de86da21bb2b9f85071a4741ddd8985ee70322076b548'
     actual=$(/usr/bin/shasum -a 256 < "$garmin_archive")
     if [ "${actual%% *}" != "$expected" ]; then
         echo 'Garmin download checksum mismatch. Download the package again.' >&2
@@ -102,6 +103,13 @@ macOS (shell): set garmin_archive to the absolute path of the download.
 ```
 
 
+For an update, inspect 'codex plugin marketplace list --json' and the existing
+catalog. Only replace garmin-local if it is the local, Garmin-only marketplace.
+Keep the old path and files for recovery. After staging the verified new folder,
+use 'codex plugin marketplace remove garmin-local', then register and install as
+below. If replacement fails, re-register the old path and reinstall its plugin.
+The saved Garmin key is independent of the install folder.
+
 Register the resulting permanent folder using the local Codex CLI. Pass its
 actual absolute path as a single argument. Run each command only after the
 previous one succeeds:
@@ -115,19 +123,21 @@ Codex reports the marketplace name already belongs to another source, keep that
 source intact and explain the conflict. If the CLI is unavailable, the files
 are ready: help the user open the prepared folder as a local project, restart
 Codex, then choose Plugins > Garmin desktop plugins > Garmin Activities > Install.
-If the current chat cannot see the new tools, start a new local chat.
+After an upgrade, restart the desktop app and start a fresh local chat. Update
+both desktop plugins if both are installed so they share the new disconnect behavior.
 
 ## Connect Garmin
 
-1. Use garmin_status. When key_saved is true, setup is complete on this OS account,
-   including when the user installed the other desktop plugin first.
+1. Use garmin_status. When key_saved is true, reuse the saved key unless the user
+   requested replacement. Garmin checks its validity on the next request.
 2. For a first connection, show the official Garmin key page:
    https://connect.garmin.com/app/settings/personalApiToken. The user signs in,
    creates a key and copies it. Handle the credential only in the private window.
 3. Call connect_garmin to open the masked window. The user pastes the key there
    and clicks Save and connect. If a fresh chat is needed, ask them to say
    "Connect Garmin" there. Keep the key out of chat, shell and tool arguments.
-4. After the window confirms the save, try "How far did I run last week?"
+4. The tool reports success, cancellation or failure to chat. Only confirm a
+   connection after a successful save. Try "How far did I run last week?"
 
 The plugins share the key in Windows Credential Manager or macOS Keychain for
 the same OS account. Results go to the requesting chat. Ask "Disconnect Garmin"

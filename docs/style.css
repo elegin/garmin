@@ -12,3 +12,6 @@ h1{font-size:clamp(3.2rem,5.55vw,5.1rem);letter-spacing:-.067em;line-height:.99;
 @media(max-width:800px){.wrap{width:calc(100% - 40px)}.hero-grid{grid-template-columns:1.15fr .85fr;min-height:420px}.hero-copy{padding:44px 0}.map img{width:calc(100% + 20px)}.chat-box{gap:20px;padding:24px}.card{padding:18px}.setup{grid-template-columns:1fr}}
 @media(max-width:600px){.bar{height:64px}.brand{font-size:1.7rem}.brand img{width:27px;height:27px;margin-right:8px}nav{gap:15px}nav a{font-size:.83rem}nav a[href="#setup"]{display:none}.nav-chat{padding:6px 10px}.hero-grid{display:block}.hero-copy{padding:41px 0 15px}.hero h1{font-size:clamp(3rem,10.3vw,3.9rem)}.lede{font-size:1.02rem}.map{height:175px;margin:0 -20px}.map img{width:100%;mask-image:linear-gradient(180deg,transparent,#000 30%);object-position:50% 51%}.map figcaption{right:18px;bottom:14px}.cards,.chat-box{grid-template-columns:1fr}.downloads{padding:37px 0 25px}.card>p{min-height:0}.section-head{align-items:center}.chat-wrap{padding:10px 0 36px}.chat-box{padding:20px}.setup{padding:32px 0}.version{font-size:.75rem}footer .wrap{gap:6px 15px}footer a{margin-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.install-first{padding-block:clamp(28px,5vw,60px) 0}
+.install-first+.downloads{padding-block:clamp(28px,4vw,48px)}
+.steps>p{margin-bottom:16px}

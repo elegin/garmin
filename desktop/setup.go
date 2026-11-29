@@ -3,8 +3,6 @@ package main
 import (
 	"context"
 	"errors"
-	"os"
-	"os/exec"
 	"strings"
 
 	"github.com/zalando/go-keyring"
@@ -13,6 +11,21 @@ import (
 const vaultService = "Garmin Activities Desktop"
 const vaultAccount = "personal-api-key"
 const settingsURL = "https://connect.garmin.com/app/settings/personalApiToken"
+
+var errDialogCanceled = errors.New("Dialog canceled")
+var errDialogUnavailable = errors.New("Could not open the private Garmin window. Retry in a local desktop chat and check that your app can display desktop dialogs.")
+
+type desktopConnection struct {
+	gate    credentialGate
+	prompt  func(context.Context) (string, error)
+	confirm func(context.Context) (bool, error)
+	save    func(string) error
+	remove  func() error
+}
+
+func localConnection() desktopConnection {
+	return desktopConnection{prompt: promptKey, confirm: confirmForget, save: storeKey, remove: removeKey}
+}
 
 func readSavedKey() (string, error) {
 	key, err := keyring.Get(vaultService, vaultAccount)
@@ -33,57 +46,75 @@ func saveVerified(ctx context.Context, input string, api garminAPI, save func(st
 	if _, err := api.token(ctx, key); err != nil {
 		return err
 	}
-	if err := save(key); err != nil {
+	return save(key)
+}
+
+func storeKey(key string) error {
+	if err := keyring.Set(vaultService, vaultAccount, key); err != nil {
 		return errors.New("Could not save the key in your operating system credential store.")
 	}
+	saved, err := readSavedKey()
+	if err != nil || saved != key {
+		return errors.New("Could not verify the saved key in your operating system credential store.")
+	}
 	return nil
 }
 
-// The native dialog runs independently of the MCP request timeout. Its secret
-// output is private to this process. Only the launch status goes over MCP.
-func launchDialog(mode string) error {
-	path, err := os.Executable()
-	if err != nil {
-		return errors.New("Could not locate the desktop helper.")
-	}
-	cmd := exec.Command(path, mode)
-	if err := cmd.Start(); err != nil {
-		return errors.New("Could not open the Garmin desktop window.")
-	}
-	go func() { _ = cmd.Wait() }()
-	return nil
-}
-
-func runSetup() {
-	key, err := promptKey()
-	if err != nil || key == "" {
-		return
-	}
-	err = saveVerified(context.Background(), key, newAPI(), func(value string) error {
-		if err := keyring.Set(vaultService, vaultAccount, value); err != nil {
-			return err
-		}
-		saved, err := readSavedKey()
-		if err != nil || saved != value {
-			return errors.New("Could not verify the saved key.")
-		}
-		return nil
-	})
-	if err != nil {
-		showMessage(err.Error())
-		return
-	}
-	showMessage("Garmin connected. You can return to your chat.")
-}
-
-func runDisconnect() {
-	if !confirmForget() {
-		return
-	}
+func removeKey() error {
 	err := keyring.Delete(vaultService, vaultAccount)
 	if err != nil && !errors.Is(err, keyring.ErrNotFound) {
-		showMessage("Could not remove the saved key.")
-		return
+		return errors.New("Could not remove the saved Garmin key from the operating system credential store.")
 	}
-	showMessage("The saved key has been removed for both desktop plugins on this computer. You can also revoke it in Garmin Connect.")
+	return nil
+}
+
+// The prompt writes only to a private pipe. Return fixed messages to the chat,
+// including on process failures whose diagnostics could contain user input.
+func (c desktopConnection) connect(ctx context.Context, api garminAPI) (message, error) {
+	started, err := c.gate.snapshot()
+	if err != nil {
+		return message{}, err
+	}
+	key, err := c.prompt(ctx)
+	if errors.Is(err, errDialogCanceled) {
+		return message{"Garmin setup canceled."}, nil
+	}
+	if err != nil {
+		return message{}, errDialogUnavailable
+	}
+	err = saveVerified(ctx, key, api, func(value string) error {
+		return c.gate.commit(ctx, started, func() error { return c.save(value) })
+	})
+	if err != nil {
+		return message{}, err
+	}
+	return message{"Garmin connected. The key is saved on this computer."}, nil
+}
+
+func (c desktopConnection) disconnect(ctx context.Context) (message, error) {
+	confirmed, err := c.confirm(ctx)
+	if err != nil {
+		return message{}, errDialogUnavailable
+	}
+	if !confirmed {
+		return message{"Garmin disconnect canceled."}, nil
+	}
+	if err := c.gate.disconnect(c.remove); err != nil {
+		return message{}, err
+	}
+	return message{"Disconnected. The saved key was removed for both desktop plugins on this computer."}, nil
+}
+
+func parseKeyDialog(output string, err error) (string, error) {
+	if err != nil {
+		return "", errDialogUnavailable
+	}
+	if output == "cancel" {
+		return "", errDialogCanceled
+	}
+	key, ok := strings.CutPrefix(output, "key:")
+	if !ok {
+		return "", errDialogUnavailable
+	}
+	return key, nil
 }

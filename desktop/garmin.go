@@ -17,6 +17,7 @@ const tokenPath = "/personalapitoken-service/personal-api/personal-api-key/token
 const searchPath = "/activitylist-service/activities/search/activities"
 
 var errAuthorization = errors.New("Garmin rejected the credential. Use connect_garmin to save a current Personal API key.")
+var errForbidden = errors.New("Garmin denied access (HTTP 403). Check this account's Personal API permissions in Garmin Connect.")
 
 type garminAPI struct{ http *http.Client }
 
@@ -46,8 +47,10 @@ func (api garminAPI) request(ctx context.Context, method, path, authorization, a
 			return []byte("[]"), nil
 		}
 		return nil, errors.New("Garmin did not return an access token.")
-	case http.StatusUnauthorized, http.StatusForbidden:
+	case http.StatusUnauthorized:
 		return nil, errAuthorization
+	case http.StatusForbidden:
+		return nil, errForbidden
 	case http.StatusTooManyRequests:
 		return nil, errors.New("Garmin's request limit was reached. Try again later.")
 	default:
@@ -108,18 +111,18 @@ func (d dates) validate() error {
 
 func (api garminAPI) page(ctx context.Context, token string, d dates, offset, limit int) ([]record, error) {
 	q := url.Values{"startDate": {d.Start}, "endDate": {d.End}, "start": {strconv.Itoa(offset)}, "limit": {strconv.Itoa(limit)}}
+	// Across all sports, count the multisport parent once. For a specific
+	// sport, include the matching legs of a multisport activity.
+	q.Set("excludeChildren", strconv.FormatBool(d.Sport == ""))
 	if d.Sport != "" {
 		q.Set("activityType", d.Sport)
-	} else {
-		// A multisport workout and its individual legs can both appear.
-		q.Set("excludeChildren", "true")
 	}
 	data, err := api.request(ctx, http.MethodGet, searchPath+"?"+q.Encode(), "Bearer "+token, "application/json", 8<<20)
 	if err != nil {
 		return nil, err
 	}
 	var rows []record
-	if json.Unmarshal(data, &rows) != nil || len(rows) > limit {
+	if json.Unmarshal(data, &rows) != nil || rows == nil || len(rows) > limit {
 		return nil, errors.New("Garmin returned an unexpected activity list.")
 	}
 	return rows, nil

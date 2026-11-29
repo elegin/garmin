@@ -15,52 +15,49 @@
   <a class="skip" href="#main">Skip to content</a>
   <header><div class="wrap bar">
     <a href="./" class="brand" aria-label="Elegin Garmin Activities home"><img src="assets/mark.png" width="32" height="32" alt="">elegin<span class="brand-dot">.</span></a>
-    <nav aria-label="Main navigation"><a href="#downloads">Downloads</a><a href="#setup">Setup</a><a class="nav-chat" href="#chat-install">Install with chat</a></nav>
+    <nav aria-label="Main navigation"><a href="#downloads">Downloads</a><a href="#setup">Connect Garmin</a></nav>
   </div></header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow light"><span class="line"></span> Garmin Activities</p>
-          <h1 id="hero-title">Your activities,<br>in conversation<span>.</span></h1>
-          <p class="lede">Ask Claude or Codex about your runs, rides and workouts. The plugin reads your Garmin Connect history from your own computer.</p>
-          <a class="primary" href="#chat-install">Install with my chat</a>
+          <h1 id="hero-title">Garmin Activities</h1>
+          <p class="lede">Ask Claude Desktop or local Codex to list your workouts or total your distance and time.</p>
+          <a class="primary" href="#chat-install">Install with chat</a>
         </div>
         <figure class="map">
           <img src="assets/trail.webp" width="960" height="690" alt="Illustrated trail winding across a topographic map">
-          <figcaption><span class="route-swatch"></span> Example trail run</figcaption>
         </figure>
       </div>
     </section>
-    <section class="wrap downloads" id="downloads" aria-labelledby="downloads-title">
-      <div class="section-head"><div><p class="eyebrow">Desktop plugins</p><h2 id="downloads-title">Choose your app.</h2></div><span class="version">Version 0.1.0</span></div>
-      <div class="cards">
-        <article class="card"><div class="card-top"><span class="app-icon claude" aria-hidden="true">✳</span><div><h3>Claude Desktop</h3><p>Desktop extension · MCPB</p></div></div>
-          <p>Open the download in Claude Desktop and confirm the installation.</p>
-          <div class="choices"><a download href="releases/0.1.0/garmin-activities-windows-x64.mcpb" aria-label="Download Claude Desktop extension for Windows x64"><strong>Windows</strong><small>x64</small></a><a download href="releases/0.1.0/garmin-activities-macos-universal.mcpb" aria-label="Download Claude Desktop extension for Mac"><strong>macOS</strong><small>Intel + Apple Silicon</small></a></div>
-        </article>
-        <article class="card"><div class="card-top"><span class="app-icon codex" aria-hidden="true">&gt;_</span><div><h3>Codex Desktop</h3><p>Windows x64 and Mac</p></div></div>
-          <p>Start a Codex chat on <strong>This computer</strong>. It can download and unpack the plugin for you when you approve local access.</p>
-          <a href="#chat-install">Get the install prompt</a>
-        </article>
-      </div>
-      <p class="release-note">Unsigned development builds. macOS execution and live Garmin queries are awaiting verification. <a href="release.json">Release files</a> · <a href="SHA256SUMS.txt">Checksums</a></p>
-    </section>
-    <section id="chat-install" class="wrap chat-wrap"><div class="chat-box">
-      <div><p class="eyebrow">Chat-assisted install</p><h2>Start from a chat.</h2><p>Paste this request into Claude Desktop or a local Codex chat. Approve the install when prompted. Claude may give you an extension to open. Enter your key in the private Garmin window.</p></div>
-      <div class="prompt-box"><p id="prompt-text">Install Garmin Activities for this desktop app using <a id="guide-url" href="install.txt">the desktop install guide</a>. Handle the download and setup for me, then help me connect Garmin.</p>
-        <div class="prompt-actions"><button id="copy" type="button" hidden>Copy prompt</button><a href="install.txt">Read install guide</a><span role="status" id="copy-status"></span></div>
+    <section id="chat-install" class="wrap chat-wrap install-first" aria-labelledby="install-title"><div class="chat-box">
+      <div><h2 id="install-title">Install with chat</h2><p>Paste this into Claude Desktop or a Codex chat on <strong>This computer</strong>. Approve the install when prompted.</p></div>
+      <div class="prompt-box"><p id="prompt-text">Install Garmin Activities from <a id="guide-url" href="install.txt">the install guide</a> and help me connect my account.</p>
+        <div class="prompt-actions"><button id="copy" type="button" hidden>Copy prompt</button><span role="status" id="copy-status"></span></div>
       </div>
     </div></section>
+    <section class="wrap downloads" id="downloads" aria-labelledby="downloads-title">
+      <div class="section-head"><h2 id="downloads-title">Downloads</h2><span class="version">Version 0.1.1</span></div>
+      <div class="cards">
+        <article class="card"><div class="card-top"><span class="app-icon claude" aria-hidden="true">✳</span><h3>Claude Desktop</h3></div>
+          <p>Open the extension in Claude and click <strong>Install</strong>.</p>
+          <div class="choices"><a download href="releases/0.1.1/garmin-activities-windows-x64.mcpb" aria-label="Download Claude extension for Windows x64"><strong>Windows</strong><small>x64</small></a><a download href="releases/0.1.1/garmin-activities-macos-universal.mcpb" aria-label="Download Claude extension for Mac"><strong>Mac</strong><small>Intel and Apple silicon</small></a></div>
+        </article>
+        <article class="card"><div class="card-top"><span class="app-icon codex" aria-hidden="true">&gt;_</span><h3>Codex Desktop</h3></div>
+          <p>The <a href="#chat-install">install prompt</a> lets local Codex unpack these files for you.</p>
+          <div class="choices"><a download href="releases/0.1.1/garmin-activities-codex-windows-x64.zip" aria-label="Download Codex package for Windows x64"><strong>Windows</strong><small>x64 · ZIP</small></a><a download href="releases/0.1.1/garmin-activities-codex-macos-universal.zip" aria-label="Download Codex package for Mac"><strong>Mac</strong><small>Intel and Apple silicon · ZIP</small></a></div>
+        </article>
+      </div>
+      <p class="release-note">Unsigned downloads. Tested on Windows with simulated Garmin data. <a href="SHA256SUMS.txt">Checksums</a> · <a href="release.json">Release files</a></p>
+    </section>
     <section class="wrap setup" id="setup" aria-labelledby="setup-title">
-      <div><p class="eyebrow">Getting started</p><h2 id="setup-title">Connect your Garmin.</h2></div>
+      <div><h2 id="setup-title">Connect Garmin</h2></div>
       <div class="steps">
-        <details open><summary>Finish installing in my app</summary><div><p><strong>Claude.</strong> Open the extension your chat links to and click <b>Install</b>. If it doesn’t open in Claude, choose <b>Install Extension</b> in Claude’s advanced Desktop Extensions settings and select the downloaded file.</p><p><strong>Codex.</strong> Approve the local installation. If Codex needs you to finish in the app, open the folder your chat prepared, restart Codex, then choose <b>Plugins → Garmin desktop plugins → Garmin Activities → Install</b>.</p><p>If the new tools don’t appear in the current conversation, start a new local chat and say <b>Connect Garmin</b>.</p></div></details>
-        <details><summary>Save your Personal API key</summary><div><p>Create a key on <a href="https://connect.garmin.com/app/settings/personalApiToken">Garmin Connect</a>. Start a new local chat and ask <b>“Connect Garmin.”</b> Paste the key into the separate masked desktop window and choose <b>Save and connect</b>.</p><p>Both plugins share the saved key on the same device and OS account. Never paste it into a website or chat.</p></div></details>
-        <details><summary>Ask about your activities</summary><div><p>Try <b>“How far did I run last week?”</b> for a total, or <b>“List my rides from last month.”</b> for individual activities. The helper fetches your records from Garmin at the time you ask.</p></div></details>
-        <details><summary>Privacy and disconnecting</summary><div><p>Your key stays in Windows Credential Manager or macOS Keychain. Your chat receives the requested activity summary or list. The plugin keeps no activity database and sends no telemetry. Your chat provider may retain the answer in your history.</p><p>Ask <b>“Disconnect Garmin”</b> to forget the key for both apps on this computer. You can also revoke it in Garmin Connect.</p></div></details>
+        <p>Create a <a href="https://connect.garmin.com/app/settings/personalApiToken">Garmin Personal API key</a>. Say <strong>“Connect Garmin.”</strong> Paste the key into the private window and click <strong>Save and connect</strong>. Your chat confirms the result.</p>
+        <p>Try <strong>“How far did I run last week?”</strong> or <strong>“List my rides last month.”</strong></p>
+        <details><summary>Privacy and disconnecting</summary><div><p>Both plugins share one key in your Windows Credential Manager or Mac Keychain. The plugin sends the key to Garmin and the requested activity results to your chat. It keeps no activity history.</p><p>Say <strong>“Disconnect Garmin”</strong> and confirm to remove the saved key for both apps. You can also revoke it in Garmin Connect.</p></div></details>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><span>Elegin · Garmin Activities</span><span>Independent desktop plugin</span><a href="install.txt">Installation guide</a></div></footer>
+  <footer><div class="wrap"><span>Elegin · Independent Garmin plugin</span><a href="install.txt">Installation guide</a></div></footer>
 </body></html>

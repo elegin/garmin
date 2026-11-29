@@ -61,7 +61,7 @@ func TestQueriesThroughMCP(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
 	a, b := mcp.NewInMemoryTransports()
-	server, err := buildServer(s).Connect(ctx, a, nil)
+	server, err := buildServer(s, localConnection()).Connect(ctx, a, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

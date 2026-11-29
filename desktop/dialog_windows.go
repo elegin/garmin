@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -10,9 +11,9 @@ import (
 
 // Only fixed UI code is supplied on the command line. The password box writes
 // to a private child-process pipe, never to the MCP process's stdout.
-func dialog(script string, message string) (string, error) {
+func dialog(ctx context.Context, script string, message string) (string, error) {
 	path := filepath.Join(os.Getenv("SystemRoot"), "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
-	cmd := exec.Command(path, "-NoLogo", "-NoProfile", "-NonInteractive", "-STA", "-Command",
+	cmd := exec.CommandContext(ctx, path, "-NoLogo", "-NoProfile", "-NonInteractive", "-STA", "-Command",
 		"$ErrorActionPreference='Stop'; Add-Type -AssemblyName System.Windows.Forms; "+script)
 	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
 	cmd.Env = append(os.Environ(), "GARMIN_DIALOG_MESSAGE="+message)
@@ -20,8 +21,8 @@ func dialog(script string, message string) (string, error) {
 	return strings.TrimSpace(string(out)), err
 }
 
-func promptKey() (string, error) {
-	return dialog(`
+func promptKey(ctx context.Context) (string, error) {
+	return parseKeyDialog(dialog(ctx, `
 [Windows.Forms.Application]::EnableVisualStyles()
 $form = New-Object Windows.Forms.Form
 $form.Text = 'Connect Garmin'
@@ -57,16 +58,19 @@ $form.Controls.AddRange(@($label,$link,$box,$save,$cancel))
 $form.AcceptButton = $save
 $form.CancelButton = $cancel
 $form.Add_Shown({ $box.Focus() | Out-Null })
-if ($form.ShowDialog() -eq 'OK') { [Console]::Out.Write($box.Text) }
-$form.Dispose()`, "")
+if ($form.ShowDialog() -eq 'OK') { [Console]::Out.Write('key:' + $box.Text) } else { [Console]::Out.Write('cancel') }
+$form.Dispose()`, ""))
 }
 
 func showMessage(message string) {
-	_, _ = dialog(`[void][Windows.Forms.MessageBox]::Show($env:GARMIN_DIALOG_MESSAGE,'Garmin Activities')`, message)
+	_, _ = dialog(context.Background(), `[void][Windows.Forms.MessageBox]::Show($env:GARMIN_DIALOG_MESSAGE,'Garmin Activities')`, message)
 }
 
-func confirmForget() bool {
-	result, err := dialog(`[Console]::Out.Write([Windows.Forms.MessageBox]::Show($env:GARMIN_DIALOG_MESSAGE,'Disconnect Garmin','YesNo','Question','Button2'))`,
+func confirmForget(ctx context.Context) (bool, error) {
+	result, err := dialog(ctx, `[Console]::Out.Write([Windows.Forms.MessageBox]::Show($env:GARMIN_DIALOG_MESSAGE,'Disconnect Garmin','YesNo','Question','Button2'))`,
 		"Remove the saved Garmin key for both Claude and Codex on this computer?")
-	return err == nil && result == "Yes"
+	if err != nil || (result != "Yes" && result != "No") {
+		return false, errDialogUnavailable
+	}
+	return result == "Yes", nil
 }

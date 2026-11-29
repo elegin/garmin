@@ -1,5 +1,6 @@
 """Check both release formats and exercise each native package on the current OS."""
 import json
+import hashlib
 import os
 from pathlib import Path
 import platform
@@ -11,7 +12,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check_rpc(binary):
+def check_rpc(binary, expected_version):
     proc = subprocess.Popen([str(binary)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     messages = [
         {"id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"release-check","version":"1"}}},
@@ -35,6 +36,7 @@ def check_rpc(binary):
             result = reply["result"]
             if obj["id"]==1:
                 assert result["serverInfo"]["name"]=="garmin-activities"
+                assert result["serverInfo"]["version"]==expected_version
             if obj["id"]==2:
                 tools = {t["name"]:t for t in result["tools"]}
                 assert set(tools)=={"connect_garmin","disconnect_garmin","garmin_status","list_activities","activity_summary"}
@@ -51,19 +53,21 @@ def check_rpc(binary):
             proc.wait()
 
 
-def check_bundle(archive, temp):
+def check_bundle(archive, temp, version):
     claude = archive.suffix==".mcpb"
     windows = "windows" in archive.name
     with ZipFile(archive) as z:
         assert z.testzip() is None
         if claude:
             manifest = json.loads(z.read("manifest.json"))
+            assert manifest["version"]==version
             entry = manifest["server"]["entry_point"]
             assert manifest["server"]["mcp_config"]["command"]=="${__dirname}/"+entry
         else:
             catalog=json.loads(z.read(".agents/plugins/marketplace.json"))
             plugin=catalog["plugins"][0]["source"]["path"].removeprefix("./")+"/"
-            assert json.loads(z.read(plugin+"plugin.json"))["extensions"]["com.openai"]["requires_local_executor"]
+            manifest=json.loads(z.read(plugin+"plugin.json"))
+            assert manifest["version"]==version and manifest["extensions"]["com.openai"]["requires_local_executor"]
             config=json.loads(z.read(plugin+"mcp.json"))
             command=config["mcpServers"]["garmin-activities"]["command"]
             assert command.startswith("./")
@@ -86,13 +90,24 @@ def check_bundle(archive, temp):
             path=temp/Path(entry).name
             path.write_bytes(binary)
             path.chmod(0o755)
-            check_rpc(path)
+            check_rpc(path, version)
     print(archive.name, "OK")
+    return hashlib.sha256(binary).hexdigest()
 
 
 if __name__=="__main__":
-    version = json.loads((ROOT/"docs/release.json").read_text(encoding="utf-8"))["version"]
+    site = ROOT/"docs"
+    release = json.loads((site/"release.json").read_text(encoding="utf-8"))
+    version = release["version"]
+    packages = {(p["app"], p["platform"]): p for p in release["packages"]}
+    assert len(release["packages"])==len(packages)==4
     with tempfile.TemporaryDirectory(prefix="garmin-package-test-") as directory:
         for target in ("windows-x64","macos-universal"):
-            for name in (f"garmin-activities-{target}.mcpb", f"garmin-activities-codex-{target}.zip"):
-                check_bundle(ROOT/"docs/releases"/version/name, Path(directory))
+            binary_hashes = []
+            for app in ("claude","codex"):
+                info = packages[app,target]
+                archive = site/info["path"]
+                assert info["version"]==version and archive.stat().st_size==info["size"]
+                assert hashlib.sha256(archive.read_bytes()).hexdigest()==info["sha256"]
+                binary_hashes.append(check_bundle(archive, Path(directory), version))
+            assert binary_hashes[0]==binary_hashes[1], f"{target} bundles contain different helpers"

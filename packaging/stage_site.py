@@ -25,7 +25,7 @@ def main():
         raise ValueError("All plugin archives must match the build version")
     version = versions.pop()
     index = (SITE / "index.html").read_text(encoding="utf-8")
-    page_links = ["install.txt", "release.json"] + [p["path"] for p in packages if p["app"] == "claude"]
+    page_links = ["install.txt", "release.json"] + [p["path"] for p in packages]
     if f"Version {version}" not in index or any(f'href="{link}"' not in index for link in page_links):
         raise ValueError("Update the download page to match the current release")
     (SITE / "release.json").write_text(json.dumps({"name":"Garmin Activities", "version":version,
@@ -71,14 +71,15 @@ the bundled helper. Keep the MCPB intact throughout.
 
 ## Codex Desktop (local session)
 
-Check for garmin_status first. If it is already available, go to Connect Garmin.
-If the Codex CLI is available, check the install state:
+Check the installed version before deciding whether to skip installation. With
+the Codex CLI, use:
 
     codex plugin list --marketplace garmin-local --json
 
 If there is no such marketplace yet, proceed with the new install below. If
-this release is installed and enabled, go to Connect Garmin in a new local
-chat. If an earlier attempt already registered the verified release folder,
+this exact release is installed and enabled, go to Connect Garmin in a new
+local chat. For an older version, prepare the new folder before updating.
+If an earlier attempt already registered the verified release folder,
 resume at 'codex plugin add'. Preserve unrelated marketplaces.
 
 For a new install, download the matching Codex archive to a local file. Carry out
@@ -93,6 +94,13 @@ graphical step is needed. They do not need to open the ZIP or type commands.
         "@MACOS_DIGEST@", digests["macos-universal"])
     instructions += """
 
+For an update, inspect 'codex plugin marketplace list --json' and the existing
+catalog. Only replace garmin-local if it is the local, Garmin-only marketplace.
+Keep the old path and files for recovery. After staging the verified new folder,
+use 'codex plugin marketplace remove garmin-local', then register and install as
+below. If replacement fails, re-register the old path and reinstall its plugin.
+The saved Garmin key is independent of the install folder.
+
 Register the resulting permanent folder using the local Codex CLI. Pass its
 actual absolute path as a single argument. Run each command only after the
 previous one succeeds:
@@ -106,19 +114,21 @@ Codex reports the marketplace name already belongs to another source, keep that
 source intact and explain the conflict. If the CLI is unavailable, the files
 are ready: help the user open the prepared folder as a local project, restart
 Codex, then choose Plugins > Garmin desktop plugins > Garmin Activities > Install.
-If the current chat cannot see the new tools, start a new local chat.
+After an upgrade, restart the desktop app and start a fresh local chat. Update
+both desktop plugins if both are installed so they share the new disconnect behavior.
 
 ## Connect Garmin
 
-1. Use garmin_status. When key_saved is true, setup is complete on this OS account,
-   including when the user installed the other desktop plugin first.
+1. Use garmin_status. When key_saved is true, reuse the saved key unless the user
+   requested replacement. Garmin checks its validity on the next request.
 2. For a first connection, show the official Garmin key page:
    https://connect.garmin.com/app/settings/personalApiToken. The user signs in,
    creates a key and copies it. Handle the credential only in the private window.
 3. Call connect_garmin to open the masked window. The user pastes the key there
    and clicks Save and connect. If a fresh chat is needed, ask them to say
    "Connect Garmin" there. Keep the key out of chat, shell and tool arguments.
-4. After the window confirms the save, try "How far did I run last week?"
+4. The tool reports success, cancellation or failure to chat. Only confirm a
+   connection after a successful save. Try "How far did I run last week?"
 
 The plugins share the key in Windows Credential Manager or macOS Keychain for
 the same OS account. Results go to the requesting chat. Ask "Disconnect Garmin"
