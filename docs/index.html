@@ -16,7 +16,7 @@
   <header class="wrap masthead">
     <a class="brand" href="./" aria-label="Elegin home">elegin<span>.</span></a>
     <nav aria-label="Main navigation">
-      <a href="#install">Install</a>
+      <a href="#install">Install with chat</a>
     </nav>
   </header>
 
@@ -28,34 +28,22 @@
       </div>
       <figure>
         <img src="assets/tampa-route.webp" width="1536" height="1024" alt="Map of Tampa, Florida, with an example loop through Hyde Park, along Bayshore Boulevard and across the Hillsborough River into downtown.">
-        <figcaption>Map data · <a href="https://www.tampa.gov/technology-and-innovation/geographic-information-systems">© City of Tampa GIS</a> · <a href="https://www.census.gov/cgi-bin/geo/shapefiles/index.php?layergroup=Water&amp;year=2024">U.S. Census Bureau</a></figcaption>
       </figure>
     </section>
 
     <section class="section" id="install" aria-labelledby="install-title">
-      <h2 id="install-title">Choose how to install</h2>
-      <div>
-        <details name="install-method" class="method">
-          <summary><span class="method-name">Install with chat</span><span class="method-hint">Send a request and your desktop chat will guide you.</span></summary>
-          <div class="method-body" id="chat-install">
-            <ol>
-              <li>Open <strong>Claude Desktop</strong>, or open <strong>ChatGPT Desktop</strong> and choose <strong>Codex → This computer</strong>.</li>
-              <li>Copy this request, paste it into your chat, and send it.
-                <div class="prompt">
-                  <p id="prompt-text">Install Garmin Activities from <a id="guide-url" href="install.txt">https://garmin.elegin.com/install.txt</a> and help me connect my account.</p>
-                  <div class="prompt-actions">
-                    <button id="copy" type="button" hidden>Copy request</button>
-                    <span role="status" id="copy-status"></span>
-                  </div>
-                </div>
-              </li>
-              <li>Approve the installation when prompted. If Claude gives you a download link, open the extension in Claude Desktop and click <strong>Install</strong>.</li>
-            </ol>
-            <p class="note">In ChatGPT Desktop, regular Chat and cloud sessions can’t run this plugin. <strong>Work → Local</strong> is untested. <a href="https://developers.openai.com/plugins/build/plugins">OpenAI’s plugin guide</a></p>
-          </div>
-        </details>
-        <details name="install-method" class="method">
-          <summary><span class="method-name">Install manually</span><span class="method-hint">Download the file for your app and install it yourself.</span></summary>
+      <h2 id="install-title">Install with chat</h2>
+      <div id="chat-install">
+        <p>Copy this request and send it in <strong>Claude Desktop</strong> or <strong>ChatGPT Desktop</strong>. In ChatGPT Desktop, choose <strong>Codex → This computer</strong>.</p>
+        <textarea id="prompt-text" aria-label="Installation request" rows="3" readonly spellcheck="false">Install Garmin Activities from https://garmin.elegin.com/install.txt and help me connect my account.</textarea>
+        <div class="prompt-actions">
+          <button id="copy" type="button" hidden>Copy request</button>
+          <span role="status" id="copy-status"></span>
+        </div>
+        <p>Follow your chat’s prompts to approve the installation and connect Garmin.</p>
+
+        <details class="manual-install">
+          <summary>Install manually</summary>
           <div class="method-body" id="downloads">
             <h3>Claude Desktop</h3>
             <ol>
@@ -74,26 +62,25 @@
             <p class="note">Version 0.1.1. Unsigned builds for Windows x64 and Intel or Apple silicon Macs. Tested on Windows with simulated Garmin data. <a href="SHA256SUMS.txt">Checksums</a> · <a href="release.json">Release files</a></p>
           </div>
         </details>
-      </div>
-    </section>
-
-    <section class="section" id="setup" tabindex="-1" aria-labelledby="setup-title">
-      <h2 id="setup-title">Garmin API key help</h2>
-      <div>
-        <p>When your chat asks for a key, sign in to <a href="https://connect.garmin.com/app/settings/personalApiToken">Garmin Connect</a>, create a Personal API key, and copy it.</p>
-        <p>Paste the key only in the plugin’s private window and choose <strong>Save and connect</strong>. To open that window, say <strong>“Connect Garmin”</strong> in your desktop chat.</p>
-        <p>Once connected, try “How far did I run last week?”</p>
-        <details><summary>Privacy and disconnecting</summary>
-          <p>Your computer stores the key in Windows Credential Manager or Mac Keychain. Both plugins use it to contact Garmin. Your chat receives the activity results you request.</p>
-          <p>Say <strong>“Disconnect Garmin”</strong> and confirm to remove the saved key for both apps. You can also revoke it in Garmin Connect.</p>
+        <details>
+          <summary>Garmin API key help</summary>
+          <div class="method-body" id="setup">
+            <p>When your chat asks for a key, sign in to <a href="https://connect.garmin.com/app/settings/personalApiToken">Garmin Connect</a>, create a Personal API key, and copy it.</p>
+            <p>Paste the key only in the plugin’s private window and choose <strong>Save and connect</strong>. To open that window, say <strong>“Connect Garmin”</strong> in your desktop chat.</p>
+            <p>Once connected, try “How far did I run last week?”</p>
+            <details>
+              <summary>Privacy and disconnecting</summary>
+              <p>Your computer stores the key in Windows Credential Manager or Mac Keychain. Both plugins use it to contact Garmin. Your chat receives the activity results you request.</p>
+              <p>Say <strong>“Disconnect Garmin”</strong> and confirm to remove the saved key for both apps. You can also revoke it in Garmin Connect.</p>
+            </details>
+          </div>
         </details>
-        <p class="help-back"><a href="#install">Back to installation options</a></p>
       </div>
     </section>
   </main>
   <footer class="wrap">
     <span>Elegin · Independent Garmin plugin</span>
-    <div class="footer-links"><a href="#setup">Garmin API key help</a><a href="install.txt">Installation guide</a></div>
+    <a id="guide-url" href="install.txt">Installation guide</a>
   </footer>
 </body>
 </html>
