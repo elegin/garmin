@@ -133,10 +133,12 @@ both desktop plugins if both are installed so they share the new disconnect beha
    and clicks Save and connect. If a fresh chat is needed, ask them to say
    "Connect Garmin" there. Keep the key out of chat, shell and tool arguments.
 4. The tool reports success, cancellation or failure to chat. Only confirm a
-   connection after a successful save. Try "How far did I run last week?"
+   connection after a successful save. Try "How far did I run last week?" or
+   "Show my daily steps and stress for the past week."
 
 The plugins share the key in Windows Credential Manager or macOS Keychain for
-the same OS account. Results go to the requesting chat. Ask "Disconnect Garmin"
+the same OS account. Requested activity and wellness results go to the chat.
+Ask "Disconnect Garmin"
 to remove the local key, or revoke it through Garmin Connect.
 """
     (SITE / "install.txt").write_text(instructions, encoding="utf-8")

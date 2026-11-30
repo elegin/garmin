@@ -41,6 +41,9 @@ func TestQueriesThroughMCP(t *testing.T) {
 			return 200, "fixture.jwt.token"
 		}
 		q := r.URL.Query()
+		if r.URL.Path == "/usersummary-service/stats/steps/daily/2026-06-01/2026-06-07" {
+			return 200, `[{"calendarDate":"2026-06-03","totalSteps":4250,"stepGoal":7000,"userProfilePk":9001}]`
+		}
 		if r.Method != "GET" || r.URL.Path != searchPath || r.Header.Get("Authorization") != "Bearer fixture.jwt.token" || r.Header.Get("Accept") != "application/json" || q.Get("startDate") != "2026-06-01" || q.Get("endDate") != "2026-06-07" || q.Get("activityType") != "running" {
 			t.Fatal("Incorrect Garmin activity query")
 		}
@@ -49,6 +52,11 @@ func TestQueriesThroughMCP(t *testing.T) {
 		rows := []map[string]any{}
 		for i := start; i < start+limit && i < 101; i++ {
 			row := map[string]any{"activityId": i + 1, "activityName": "Morning run", "startTimeLocal": "2026-06-03 08:00:00", "activityType": map[string]string{"typeKey": "running"}, "duration": 90, "startLatitude": 25.8}
+			if i == 0 {
+				row["averageHR"], row["maxHR"] = 140, 173
+				row["elevationGain"], row["minElevation"] = 0, -2
+				row["averageRunningCadenceInStepsPerMinute"] = 167.5
+			}
 			if i != 87 {
 				row["distance"] = 1000.5
 			}
@@ -95,14 +103,27 @@ func TestQueriesThroughMCP(t *testing.T) {
 	params["limit"] = 3
 	page := call("list_activities", params)
 	body, _ = json.Marshal(page)
-	if page.IsError || !strings.Contains(string(body), `"next_offset":3`) || !strings.Contains(string(body), "Morning run") || strings.Contains(string(body), "startLatitude") {
+	if page.IsError || !strings.Contains(string(body), `"next_offset":3`) || !strings.Contains(string(body), "Morning run") || strings.Contains(string(body), "startLatitude") || strings.Contains(string(body), "averageHR") {
 		t.Fatalf("Invalid list response %s", body)
+	}
+	params["include_metrics"] = true
+	page = call("list_activities", params)
+	body, _ = json.Marshal(page.StructuredContent)
+	for _, want := range []string{`"averageHR":140`, `"maxHR":173`, `"elevationGain":0`, `"minElevation":-2`, `"averageRunningCadenceInStepsPerMinute":167.5`} {
+		if page.IsError || !strings.Contains(string(body), want) || strings.Contains(string(body), "startLatitude") || strings.Count(string(body), `"metrics"`) != 1 {
+			t.Fatalf("Invalid activity measurements: %s", body)
+		}
 	}
 	params["offset"] = 100
 	page = call("list_activities", params)
 	body, _ = json.Marshal(page)
 	if page.IsError || strings.Contains(string(body), "next_offset") {
 		t.Fatalf("Invalid last page %s", body)
+	}
+	steps := call("daily_wellness", map[string]any{"start_date": "2026-06-01", "end_date": "2026-06-07", "metric": "steps"})
+	body, _ = json.Marshal(steps.StructuredContent)
+	if steps.IsError || !strings.Contains(string(body), `"totalSteps":4250`) || strings.Contains(string(body), "userProfilePk") {
+		t.Fatalf("Invalid daily steps tool response: %s", body)
 	}
 }
 

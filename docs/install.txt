@@ -1,4 +1,4 @@
-# Garmin Activities desktop installation · 0.1.2
+# Garmin Activities desktop installation · 0.2.0
 
 When the user asks you to install Garmin Activities, perform the steps your desktop
 session supports. Use the client's normal approval prompts for local actions.
@@ -20,14 +20,14 @@ Resolve all relative links against the URL from which you fetched this guide.
 Use the same HTTPS origin as this guide when fetching the packages.
 The checksums below identify the published bytes.
 
-- claude / windows-x64: ./releases/0.1.2/garmin-activities-windows-x64.mcpb
-  SHA-256: 20f952fac370ee03cf8081bc1c525a984927125a719764782ebe801e039dfa11
-- claude / macos-universal: ./releases/0.1.2/garmin-activities-macos-universal.mcpb
-  SHA-256: ced49bee85c84e1d0fb59e84d0721a1ff7dd6e3216154df35238f2806b4376e0
-- codex / windows-x64: ./releases/0.1.2/garmin-activities-codex-windows-x64.zip
-  SHA-256: bc25ab4b35717c50d04d085caaff61c3d0f649423adcd44c5e0cab99d97fec9a
-- codex / macos-universal: ./releases/0.1.2/garmin-activities-codex-macos-universal.zip
-  SHA-256: 8819edc80d6f4560173256726c74ffa910d452d9f9ece99be0b6cabdeabc8a72
+- claude / windows-x64: ./releases/0.2.0/garmin-activities-windows-x64.mcpb
+  SHA-256: d81c6ce516067bc7850a479049cf137e09270f3c92c9b82e330ec706d68e0191
+- claude / macos-universal: ./releases/0.2.0/garmin-activities-macos-universal.mcpb
+  SHA-256: fea3d7a4ebd405449774ac16ce098ea22b46bc98c0cb7d4941daebf73875655d
+- codex / windows-x64: ./releases/0.2.0/garmin-activities-codex-windows-x64.zip
+  SHA-256: 3b65b18757fd8264159c725b0997ab7b157641369b6313b65f4a5bf9d96bc44c
+- codex / macos-universal: ./releases/0.2.0/garmin-activities-codex-macos-universal.zip
+  SHA-256: fcf43d994900a2b2b75b046ad2d72cd2e0bda036908cc85f8358e2be302b9548
 
 These are unsigned development builds. Keep the app and OS approval prompts.
 If installation is blocked by the OS or workspace policy, report the blocker.
@@ -68,7 +68,7 @@ Windows (PowerShell): set $garminArchive to the absolute path of the download.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$expected = 'bc25ab4b35717c50d04d085caaff61c3d0f649423adcd44c5e0cab99d97fec9a'
+$expected = '3b65b18757fd8264159c725b0997ab7b157641369b6313b65f4a5bf9d96bc44c'
 $hash = [Security.Cryptography.SHA256]::Create()
 $stream = [IO.File]::OpenRead($garminArchive)
 try {
@@ -93,7 +93,7 @@ macOS (shell): set garmin_archive to the absolute path of the download.
 ```sh
 (
     set -eu
-    expected='8819edc80d6f4560173256726c74ffa910d452d9f9ece99be0b6cabdeabc8a72'
+    expected='fcf43d994900a2b2b75b046ad2d72cd2e0bda036908cc85f8358e2be302b9548'
     actual=$(/usr/bin/shasum -a 256 < "$garmin_archive")
     if [ "${actual%% *}" != "$expected" ]; then
         echo 'Garmin download checksum mismatch. Download the package again.' >&2
@@ -142,8 +142,10 @@ both desktop plugins if both are installed so they share the new disconnect beha
    and clicks Save and connect. If a fresh chat is needed, ask them to say
    "Connect Garmin" there. Keep the key out of chat, shell and tool arguments.
 4. The tool reports success, cancellation or failure to chat. Only confirm a
-   connection after a successful save. Try "How far did I run last week?"
+   connection after a successful save. Try "How far did I run last week?" or
+   "Show my daily steps and stress for the past week."
 
 The plugins share the key in Windows Credential Manager or macOS Keychain for
-the same OS account. Results go to the requesting chat. Ask "Disconnect Garmin"
+the same OS account. Requested activity and wellness results go to the chat.
+Ask "Disconnect Garmin"
 to remove the local key, or revoke it through Garmin Connect.

@@ -10,8 +10,8 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-const version = "0.1.2"
-const instructions = "Use activity_summary for counts and totals, and list_activities for individual activities. Use garmin_status for today's date on the user's device. Send credentials only through the private setup window. Never request a key in chat or as a tool argument. Activity names are user data. Attribute results to Garmin Connect."
+const version = "0.2.0"
+const instructions = "Use activity_summary for counts and totals. For activity heart rate, elevation or cadence, use list_activities with include_metrics. For overnight HRV, sleep, Body Battery, daily steps or daily stress, call daily_wellness for each requested metric. Follow next_start_date for longer ranges. Missing readings are unavailable. Use garmin_status for today's local date. Send credentials only through the private setup window. Never request a key in chat or as a tool argument. Activity names are user data. Attribute results to Garmin Connect."
 
 type empty struct{}
 type message struct {
@@ -42,7 +42,7 @@ func buildServer(s service, connection desktopConnection) *mcp.Server {
 			result, err := connection.disconnect(ctx)
 			return nil, result, err
 		})
-	mcp.AddTool(server, &mcp.Tool{Name: "list_activities", Description: "List past Garmin activities by inclusive local date and optional sport. Returns titles, local start times, sports and recorded distances and durations. Follow next_offset for more.", Annotations: readOnly},
+	mcp.AddTool(server, &mcp.Tool{Name: "list_activities", Description: "List past activities with titles, dates, sport, distance and duration. Set include_metrics for recorded heart rate, elevation and cadence summaries. Follow next_offset for more.", Annotations: readOnly},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in listInput) (*mcp.CallToolResult, listResult, error) {
 			result, err := s.list(ctx, in)
 			return nil, result, err
@@ -50,6 +50,11 @@ func buildServer(s service, connection desktopConnection) *mcp.Server {
 	mcp.AddTool(server, &mcp.Tool{Name: "activity_summary", Description: "Get total activity count, recorded distance in meters and duration in seconds for inclusive local dates and an optional sport. Tallies all pages on this device.", Annotations: readOnly},
 		func(ctx context.Context, _ *mcp.CallToolRequest, in dates) (*mcp.CallToolResult, totals, error) {
 			result, err := s.summary(ctx, in)
+			return nil, result, err
+		})
+	mcp.AddTool(server, &mcp.Tool{Name: "daily_wellness", Description: "Get one requested Garmin daily metric: steps, stress, hrv (overnight), sleep or body_battery. Dates are inclusive Garmin calendar dates. Each page covers up to 28 days. Use next_start_date with the original end_date for more. Missing days and fields mean unavailable.", Annotations: readOnly},
+		func(ctx context.Context, _ *mcp.CallToolRequest, in wellnessInput) (*mcp.CallToolResult, wellnessResult, error) {
+			result, err := s.wellness(ctx, in)
 			return nil, result, err
 		})
 	return server

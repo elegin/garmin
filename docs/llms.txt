@@ -1,6 +1,6 @@
 # Garmin Activities
 
-Independent, local desktop plugins for querying an individual's Garmin Connect activity history using their own Personal API key.
+Independent, local desktop plugins for querying Garmin activity summaries and daily steps, stress, overnight HRV, sleep and Body Battery with a Personal API key.
 
 - [Desktop install and update guide](./install.txt). Use the Claude extension in Claude Desktop. In ChatGPT Desktop, choose Codex → This computer and use the Codex package. Regular Chat and cloud sessions cannot run it. Garmin Activities is untested in Work → Local.
 - [Release manifest](./release.json) — package names, relative URLs, sizes and digests. Resolve paths relative to this site.

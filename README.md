@@ -1,12 +1,12 @@
 # Garmin Activities desktop plugins
 
-Ask Claude Desktop or local Codex about past activities in your own Garmin Connect account. Both plugins use the same saved key on the same computer and OS account. Each includes its own executable. No separate runtime, browser extension, or hosting account is required.
+Ask Claude Desktop or local Codex about your Garmin activities, steps, stress, sleep, overnight HRV and Body Battery. Both plugins use the same saved key on the same computer and OS account. Each includes its own executable. No separate runtime, browser extension, or hosting account is required.
 
 ## Install
 
 | Desktop app | Windows x64 | macOS, Apple Silicon or Intel |
 | --- | --- | --- |
-| Claude Desktop | [Windows extension](docs/releases/0.1.2/garmin-activities-windows-x64.mcpb) | [Mac extension](docs/releases/0.1.2/garmin-activities-macos-universal.mcpb) |
+| Claude Desktop | [Windows extension](docs/releases/0.2.0/garmin-activities-windows-x64.mcpb) | [Mac extension](docs/releases/0.2.0/garmin-activities-macos-universal.mcpb) |
 | Codex Desktop | [Install with a local chat](docs/install.txt) | [Install with a local chat](docs/install.txt) |
 
 **Claude Desktop.** Open the matching `.mcpb` in Claude Desktop and confirm installation. The manual install option is under Settings → Desktop app → Extensions → Advanced settings → Install Extension. These are locally distributed development builds. A managed workspace may require its administrator to allow the extension. [Claude installation guide](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop)
@@ -15,17 +15,18 @@ Ask Claude Desktop or local Codex about past activities in your own Garmin Conne
 
 ## Connect and ask
 
-On Windows, version 0.1.2 fixes an invisible Garmin key window in earlier releases. To update Claude Desktop, install the new Windows extension, restart Claude Desktop, then say **“Connect Garmin”** in a new chat.
+To update Claude Desktop, open the latest extension, confirm installation, restart Claude Desktop and start a new chat. The updated extension uses your existing saved key.
 
 1. Create a Personal API key in [Garmin Connect](https://connect.garmin.com/app/settings/personalApiToken). Garmin shows the key once.
 2. On the first connection, ask **“Connect Garmin.”** Paste the key into the separate masked desktop window and select **Save and connect**. The chat reports the result. A second plugin on the same computer and OS account can use that saved key immediately.
 3. Ask **“How far did I run last week?”** for totals or **“List my bike rides in October 2026”** for individual activities. The plugin uses inclusive activity dates, pages through the results, and reports recorded distance and duration. The summary identifies activities missing either measurement.
+4. Ask **“What were my average heart rate, cadence and elevation gain on yesterday’s run?”** for workout measurements, or **“Show my daily steps, stress and Body Battery for last week”** for daily summaries. Sleep results can include total time, stages and score. Overnight HRV includes the nightly average, seven-day average and Garmin status when available.
 
 ## Credentials and data
 
-The helper saves the Personal API key in Windows Credential Manager or the macOS login Keychain. It reads the key on each activity request, exchanges it directly with Garmin, and keeps the resulting bearer token in memory for that request. The plugin has no operator service, activity database, telemetry, or request logs. The signed-in OS user controls the credential. Anyone with access to that user's authorized chat tools can request results.
+The helper saves the Personal API key in Windows Credential Manager or the macOS login Keychain. For each data request, it exchanges the key directly with Garmin and processes the token and results in memory. The plugin has no operator service, activity or wellness database, telemetry, or request logs. The signed-in OS user controls the credential. Anyone with access to that user's authorized chat tools can request results.
 
-A totals question sends dates, sport, count, recorded totals, and missing-measurement counts to the requesting chat. A list question can also send activity titles and local start times. The plugin omits routes, coordinates, and raw Garmin responses. Your chat provider can retain answers under its own settings.
+A totals question sends dates, sport, count, recorded totals, and missing-measurement counts to the requesting chat. An activity list also includes titles and local start times. Requests for workout measurements can include heart rate, elevation and sport-specific cadence summaries. Each wellness request shares dated summaries for the selected measure. The plugin omits routes, coordinates, sleep notes, profile identifiers and raw Garmin responses. Your chat provider can retain answers under its own settings.
 
 Ask **“Disconnect Garmin”** and confirm in the local window to forget the key in both apps. Uninstalling a plugin leaves the shared credential available to the other app. To invalidate the key and its tokens, delete it in Garmin Connect. To replace an expired key, use **Connect Garmin** again. [Garmin Personal API FAQ](https://developer.garmin.com/gc-developer-program/personal/personal-faq/)
 
@@ -33,7 +34,7 @@ When upgrading from 0.1.0, update both installed plugins and restart the desktop
 
 ## Edit the site and publish with GitHub Pages
 
-The static website lives in `docs/`. Edit `docs/index.html`, `style.css` or `page.js` there. Preview it locally with `python -m http.server 8000 --directory docs` and open <http://localhost:8000/>. The current installers are under `docs/releases/0.1.2/`. The page and the chat guide use relative download links so both work at a GitHub project URL or a custom domain.
+The static website lives in `docs/`. Edit `docs/index.html`, `style.css` or `page.js` there. Preview it locally with `python -m http.server 8000 --directory docs` and open <http://localhost:8000/>. The current installers are under `docs/releases/0.2.0/`. The page and the chat guide use relative download links so both work at a GitHub project URL or a custom domain.
 
 1. Create an empty repository on GitHub. In this local project, add it as `origin` and push the existing `main` branch.
 2. Under **Settings -> Pages -> Build and deployment**, select **Deploy from a branch**, **main** and **/docs**. Subsequent pushes to `main` publish updates automatically.

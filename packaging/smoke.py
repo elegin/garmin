@@ -18,6 +18,7 @@ def check_rpc(binary, expected_version):
         {"id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"release-check","version":"1"}}},
         {"method":"notifications/initialized"}, {"id":2,"method":"tools/list","params":{}},
         {"id":3,"method":"tools/call","params":{"name":"activity_summary","arguments":{"start_date":"invalid","end_date":"invalid"}}},
+        {"id":4,"method":"tools/call","params":{"name":"daily_wellness","arguments":{"metric":"steps","start_date":"invalid","end_date":"invalid"}}},
     ]
     # Keep stdin open while the SDK dispatches the requests.
     import threading
@@ -39,10 +40,12 @@ def check_rpc(binary, expected_version):
                 assert result["serverInfo"]["version"]==expected_version
             if obj["id"]==2:
                 tools = {t["name"]:t for t in result["tools"]}
-                assert set(tools)=={"connect_garmin","disconnect_garmin","garmin_status","list_activities","activity_summary"}
+                assert set(tools)=={"connect_garmin","disconnect_garmin","garmin_status","list_activities","activity_summary","daily_wellness"}
                 assert not tools["connect_garmin"]["inputSchema"].get("properties")
                 assert set(tools["list_activities"]["inputSchema"]["required"])=={"start_date","end_date"}
-            if obj["id"]==3:
+                assert "include_metrics" in tools["list_activities"]["inputSchema"]["properties"]
+                assert set(tools["daily_wellness"]["inputSchema"]["required"])=={"metric","start_date","end_date"}
+            if obj["id"] in (3,4):
                 assert result["isError"]
         proc.stdin.close()
         assert proc.wait(timeout=10)==0

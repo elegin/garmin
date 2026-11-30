@@ -11,8 +11,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "garmin-activities"
-VERSION = "0.1.2"
-DESCRIPTION = "Connect a personal Garmin account on this device and ask about past activities."
+VERSION = "0.2.0"
+DESCRIPTION = "Ask about your Garmin activities, daily steps, stress, HRV, sleep and Body Battery using the key saved on this device."
 SITE = ROOT / "docs"
 RELEASE_DIR = SITE / "releases" / VERSION
 

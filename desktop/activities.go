@@ -7,16 +7,18 @@ import (
 
 type listInput struct {
 	dates
-	Offset int `json:"offset,omitempty" jsonschema:"Start at this many matching activities; use next_offset from the previous page"`
-	Limit  int `json:"limit,omitempty" jsonschema:"Number of activities to return, from 1 to 50; defaults to 10"`
+	Offset         int  `json:"offset,omitempty" jsonschema:"Start at this many matching activities; use next_offset from the previous page"`
+	Limit          int  `json:"limit,omitempty" jsonschema:"Number of activities to return, from 1 to 50; defaults to 10"`
+	IncludeMetrics bool `json:"include_metrics,omitempty" jsonschema:"Include recorded activity heart rate, elevation and sport-specific cadence when requested"`
 }
 
 type activity struct {
-	Name     string   `json:"name,omitempty"`
-	Start    string   `json:"local_start"`
-	Sport    string   `json:"sport"`
-	Distance *float64 `json:"distance_m,omitempty"`
-	Duration *float64 `json:"duration_s,omitempty"`
+	Name     string           `json:"name,omitempty"`
+	Start    string           `json:"local_start"`
+	Sport    string           `json:"sport"`
+	Distance *float64         `json:"distance_m,omitempty"`
+	Duration *float64         `json:"duration_s,omitempty"`
+	Metrics  *activityMetrics `json:"metrics,omitempty"`
 }
 
 type listResult struct {
@@ -83,7 +85,11 @@ func (s service) list(ctx context.Context, in listInput) (listResult, error) {
 		rows = rows[:in.Limit]
 	}
 	for _, r := range rows {
-		result.Activities = append(result.Activities, activity{r.Name, r.Start, r.Type.Key, r.Distance, r.Duration})
+		item := activity{Name: r.Name, Start: r.Start, Sport: r.Type.Key, Distance: r.Distance, Duration: r.Duration}
+		if in.IncludeMetrics && r.activityMetrics != (activityMetrics{}) {
+			item.Metrics = &r.activityMetrics
+		}
+		result.Activities = append(result.Activities, item)
 	}
 	return result, nil
 }

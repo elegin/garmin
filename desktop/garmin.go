@@ -44,7 +44,7 @@ func (api garminAPI) request(ctx context.Context, method, path, authorization, a
 	case http.StatusOK:
 	case http.StatusNoContent:
 		if method == http.MethodGet {
-			return []byte("[]"), nil
+			return nil, nil
 		}
 		return nil, errors.New("Garmin did not return an access token.")
 	case http.StatusUnauthorized:
@@ -86,6 +86,22 @@ type record struct {
 	} `json:"activityType"`
 	Distance *float64 `json:"distance"`
 	Duration *float64 `json:"duration"`
+	activityMetrics
+}
+
+type activityMetrics struct {
+	AverageHR          *float64 `json:"averageHR,omitempty" jsonschema:"Average heart rate in beats per minute"`
+	MaxHR              *float64 `json:"maxHR,omitempty" jsonschema:"Maximum heart rate in beats per minute"`
+	ElevationGain      *float64 `json:"elevationGain,omitempty" jsonschema:"Total ascent in meters"`
+	ElevationLoss      *float64 `json:"elevationLoss,omitempty" jsonschema:"Total descent in meters"`
+	MinElevation       *float64 `json:"minElevation,omitempty" jsonschema:"Minimum elevation in meters"`
+	MaxElevation       *float64 `json:"maxElevation,omitempty" jsonschema:"Maximum elevation in meters"`
+	AverageRunCadence  *float64 `json:"averageRunningCadenceInStepsPerMinute,omitempty"`
+	MaxRunCadence      *float64 `json:"maxRunningCadenceInStepsPerMinute,omitempty"`
+	AverageBikeCadence *float64 `json:"averageBikingCadenceInRevPerMinute,omitempty"`
+	MaxBikeCadence     *float64 `json:"maxBikingCadenceInRevPerMinute,omitempty"`
+	AverageSwimCadence *float64 `json:"averageSwimCadenceInStrokesPerMinute,omitempty"`
+	MaxSwimCadence     *float64 `json:"maxSwimCadenceInStrokesPerMinute,omitempty"`
 }
 
 type dates struct {
@@ -94,14 +110,21 @@ type dates struct {
 	Sport string `json:"sport,omitempty" jsonschema:"Optional Garmin parent activity type, such as running or cycling"`
 }
 
-func (d dates) validate() error {
-	for _, value := range []string{d.Start, d.End} {
-		if _, err := time.Parse(time.DateOnly, value); err != nil {
-			return errors.New("Use calendar dates in YYYY-MM-DD format.")
-		}
+func calendarRange(start, end string) (time.Time, time.Time, error) {
+	first, firstErr := time.Parse(time.DateOnly, start)
+	last, lastErr := time.Parse(time.DateOnly, end)
+	if firstErr != nil || lastErr != nil {
+		return time.Time{}, time.Time{}, errors.New("Use calendar dates in YYYY-MM-DD format.")
 	}
-	if d.End < d.Start {
-		return errors.New("The end date must be on or after the start date.")
+	if last.Before(first) {
+		return time.Time{}, time.Time{}, errors.New("The end date must be on or after the start date.")
+	}
+	return first, last, nil
+}
+
+func (d dates) validate() error {
+	if _, _, err := calendarRange(d.Start, d.End); err != nil {
+		return err
 	}
 	if len(d.Sport) > 80 {
 		return errors.New("Use a Garmin activity type such as running.")
@@ -120,6 +143,9 @@ func (api garminAPI) page(ctx context.Context, token string, d dates, offset, li
 	data, err := api.request(ctx, http.MethodGet, searchPath+"?"+q.Encode(), "Bearer "+token, "application/json", 8<<20)
 	if err != nil {
 		return nil, err
+	}
+	if data == nil {
+		return []record{}, nil
 	}
 	var rows []record
 	if json.Unmarshal(data, &rows) != nil || rows == nil || len(rows) > limit {
