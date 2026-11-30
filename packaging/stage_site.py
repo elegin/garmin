@@ -69,7 +69,10 @@ to review and click Install. Stop on a checksum mismatch. With only web access,
 give the user the direct MCPB link and ask them to open it in Claude Desktop.
 If file association is unavailable, point to Settings > Desktop app > Extensions >
 Advanced settings > Install Extension and the downloaded file. Claude launches
-the bundled helper. Keep the MCPB intact throughout.
+the bundled helper. Keep the MCPB intact throughout. On Windows, if an older
+release installed successfully but the Connect Garmin window never appeared,
+install this release, restart Claude Desktop, and ask "Connect Garmin" in a
+new chat.
 
 ## ChatGPT Desktop (Codex > This computer)
 

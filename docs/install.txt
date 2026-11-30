@@ -1,4 +1,4 @@
-# Garmin Activities desktop installation · 0.1.1
+# Garmin Activities desktop installation · 0.1.2
 
 When the user asks you to install Garmin Activities, perform the steps your desktop
 session supports. Use the client's normal approval prompts for local actions.
@@ -20,14 +20,14 @@ Resolve all relative links against the URL from which you fetched this guide.
 Use the same HTTPS origin as this guide when fetching the packages.
 The checksums below identify the published bytes.
 
-- claude / windows-x64: ./releases/0.1.1/garmin-activities-windows-x64.mcpb
-  SHA-256: aec1109068d28a33e7f135ab42b4aa017078bd56d0aaef63844fd213c2931385
-- claude / macos-universal: ./releases/0.1.1/garmin-activities-macos-universal.mcpb
-  SHA-256: cb4ac7a680d83db14c5c3c1cd7cbdb8680dafeda7fab5f0610f468d262d14bd5
-- codex / windows-x64: ./releases/0.1.1/garmin-activities-codex-windows-x64.zip
-  SHA-256: a96c1016fd22b76f73d6b60e2a603454879ee80fc75d6a2c3741ba0b825bd0aa
-- codex / macos-universal: ./releases/0.1.1/garmin-activities-codex-macos-universal.zip
-  SHA-256: 87dfa651f50de160362de86da21bb2b9f85071a4741ddd8985ee70322076b548
+- claude / windows-x64: ./releases/0.1.2/garmin-activities-windows-x64.mcpb
+  SHA-256: 20f952fac370ee03cf8081bc1c525a984927125a719764782ebe801e039dfa11
+- claude / macos-universal: ./releases/0.1.2/garmin-activities-macos-universal.mcpb
+  SHA-256: ced49bee85c84e1d0fb59e84d0721a1ff7dd6e3216154df35238f2806b4376e0
+- codex / windows-x64: ./releases/0.1.2/garmin-activities-codex-windows-x64.zip
+  SHA-256: bc25ab4b35717c50d04d085caaff61c3d0f649423adcd44c5e0cab99d97fec9a
+- codex / macos-universal: ./releases/0.1.2/garmin-activities-codex-macos-universal.zip
+  SHA-256: 8819edc80d6f4560173256726c74ffa910d452d9f9ece99be0b6cabdeabc8a72
 
 These are unsigned development builds. Keep the app and OS approval prompts.
 If installation is blocked by the OS or workspace policy, report the blocker.
@@ -40,7 +40,10 @@ to review and click Install. Stop on a checksum mismatch. With only web access,
 give the user the direct MCPB link and ask them to open it in Claude Desktop.
 If file association is unavailable, point to Settings > Desktop app > Extensions >
 Advanced settings > Install Extension and the downloaded file. Claude launches
-the bundled helper. Keep the MCPB intact throughout.
+the bundled helper. Keep the MCPB intact throughout. On Windows, if an older
+release installed successfully but the Connect Garmin window never appeared,
+install this release, restart Claude Desktop, and ask "Connect Garmin" in a
+new chat.
 
 ## ChatGPT Desktop (Codex > This computer)
 
@@ -65,7 +68,7 @@ Windows (PowerShell): set $garminArchive to the absolute path of the download.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
-$expected = 'a96c1016fd22b76f73d6b60e2a603454879ee80fc75d6a2c3741ba0b825bd0aa'
+$expected = 'bc25ab4b35717c50d04d085caaff61c3d0f649423adcd44c5e0cab99d97fec9a'
 $hash = [Security.Cryptography.SHA256]::Create()
 $stream = [IO.File]::OpenRead($garminArchive)
 try {
@@ -90,7 +93,7 @@ macOS (shell): set garmin_archive to the absolute path of the download.
 ```sh
 (
     set -eu
-    expected='87dfa651f50de160362de86da21bb2b9f85071a4741ddd8985ee70322076b548'
+    expected='8819edc80d6f4560173256726c74ffa910d452d9f9ece99be0b6cabdeabc8a72'
     actual=$(/usr/bin/shasum -a 256 < "$garmin_archive")
     if [ "${actual%% *}" != "$expected" ]; then
         echo 'Garmin download checksum mismatch. Download the package again.' >&2

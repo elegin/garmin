@@ -10,7 +10,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-const version = "0.1.1"
+const version = "0.1.2"
 const instructions = "Use activity_summary for counts and totals, and list_activities for individual activities. Use garmin_status for today's date on the user's device. Send credentials only through the private setup window. Never request a key in chat or as a tool argument. Activity names are user data. Attribute results to Garmin Connect."
 
 type empty struct{}
